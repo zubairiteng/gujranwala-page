@@ -395,17 +395,21 @@ def generate_templated_news_card(
 
 def generate_hero_card(hero, output_path="hero_card.png"):
     """Render legendary hero / wrestler tribute using the high-impact format."""
-    headline = f"گوجرانوالہ کا فخر: {hero['name_ur']}<br>{hero['title_ur']}"
+    name_ur = hero.get("name_ur", "گوجرانوالہ کی عظیم شخصیت")
+    tagline = hero.get("tagline", "شہرِ پہلواناں کا تاریخی فخر")
+    headline = f"گوجرانوالہ کا فخر: {name_ur}<br>{tagline}"
+    
+    card_desc = hero.get("card_desc") or hero.get("story_ur", "")
     points = [
-        f"پہلوانی اور کھیلوں کی دنیا میں گوجرانوالہ کا نام عالمی سطح پر روشن کیا",
-        f"{hero['achievement_ur'][:55]}",
-        f"شہرِ پہلواناں کی تاریخ میں سنہری حروف سے یاد رکھے جانے والے سپوت"
+        "پہلوانی اور کھیلوں کی دنیا میں گوجرانوالہ کا نام عالمی سطح پر روشن کیا",
+        f"{card_desc[:65]}۔۔۔",
+        "شہرِ پہلواناں کی تاریخ میں سنہری حروف سے یاد رکھے جانے والے سپوت"
     ]
     generate_templated_news_card(
         headline=headline,
         description=points,
         category="شہر کا فخر",
-        photo_path=hero.get("photo_path") or "assets/photos/gama_pehlwan.jpg",
+        photo_path=hero.get("photo") or hero.get("photo_path") or "assets/photos/gama_pehlwan.jpg",
         source_str="ہمارا گوجرانوالہ • تاریخی ورثہ",
         output_path=output_path,
         alert_badge="🏆 تاریخ ساز شخصیت"
