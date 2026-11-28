@@ -15,9 +15,25 @@ from datetime import datetime
 from PIL import Image
 import base64
 
-EDGE_PATH = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
-if not os.path.exists(EDGE_PATH):
-    EDGE_PATH = shutil.which("msedge") or shutil.which("chrome") or r"C:\Program Files\Google\Chrome\Application\chrome.exe"
+def get_browser_executable():
+    candidates = [
+        r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+        r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+        r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+        r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+        shutil.which("msedge"),
+        shutil.which("chrome"),
+        shutil.which("google-chrome"),
+        shutil.which("chromium"),
+        shutil.which("chromium-browser"),
+        "/usr/bin/google-chrome",
+        "/usr/bin/chromium",
+        "/usr/bin/chromium-browser"
+    ]
+    for c in candidates:
+        if c and os.path.exists(c):
+            return c
+    return shutil.which("google-chrome") or shutil.which("chromium") or "google-chrome"
 
 FONTS_DIR = os.path.abspath("assets/fonts").replace("\\", "/")
 DEFAULT_PHOTO = "assets/photos/civic_city.jpg"
@@ -357,10 +373,13 @@ def generate_templated_news_card(
     with open(html_file, "w", encoding="utf-8") as f:
         f.write(html)
 
+    browser_exe = get_browser_executable()
     cmd = [
-        EDGE_PATH,
+        browser_exe,
         "--headless",
         "--disable-gpu",
+        "--no-sandbox",
+        "--disable-dev-shm-usage",
         "--hide-scrollbars",
         "--window-size=1080,1080",
         f"--screenshot={os.path.abspath(output_path)}",
