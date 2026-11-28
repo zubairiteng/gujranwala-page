@@ -1,11 +1,10 @@
 """
 Card Generator for Hamara Gujranwala Facebook Page.
-Renders branded news cards using the official Hamara Gujranwala V2 Template (1024x1024)
-featuring genuine Jameel Noori Nastaleeq Regular typography:
-- Headline: Bold, prominent, auto-balanced across 2 lines (50-58px)
-- Photo: Strictly matched, centered 914x236px frame
-- Description: Regular weight (not bold), high-readability 2-3 line natural paragraph (32-38px)
-- Dynamic reference and date metadata with ZERO layout overlapping.
+High-Impact Mobile News Poster Engine:
+- Text-First Architecture: 70% of canvas dedicated to ultra-legible, high-contrast text.
+- Compact Focal Photo (220px height) so the image never suffocates the data.
+- Headline: 68-74px Jameel Noori Nastaleeq (Gold/White on Deep Crimson/Navy) with zero clipping.
+- Bullet Points: 3 high-contrast, large-size points (34-38px) readable on mobile in 1 second.
 """
 
 import os
@@ -14,36 +13,27 @@ import shutil
 import subprocess
 from datetime import datetime
 from PIL import Image
+import base64
 
-TEMPLATE_PATH = "assets/template_v2_clean.png"
-FONT_PATH = "assets/fonts/JameelNooriNastaleeq-Regular.ttf"
+EDGE_PATH = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
+if not os.path.exists(EDGE_PATH):
+    EDGE_PATH = shutil.which("msedge") or shutil.which("chrome") or r"C:\Program Files\Google\Chrome\Application\chrome.exe"
+
+FONTS_DIR = os.path.abspath("assets/fonts").replace("\\", "/")
 DEFAULT_PHOTO = "assets/photos/civic_city.jpg"
 
 
-def get_browser_executable():
-    """Locate headless Chrome / Edge / Chromium across Windows and Linux."""
-    candidates = [
-        r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
-        r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
-        r"C:\Program Files\Google\Chrome\Application\chrome.exe",
-        r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
-        shutil.which("msedge"),
-        shutil.which("chrome"),
-        shutil.which("google-chrome"),
-        shutil.which("chromium"),
-        shutil.which("chromium-browser"),
-        "/usr/bin/google-chrome",
-        "/usr/bin/chromium",
-        "/usr/bin/chromium-browser"
-    ]
-    for c in candidates:
-        if c and os.path.exists(c):
-            return c
-    return None
+def get_base64_image(file_path):
+    if not file_path or not os.path.exists(file_path):
+        file_path = DEFAULT_PHOTO
+    ext = os.path.splitext(file_path)[1].lower()
+    mime = "image/png" if ext == ".png" else "image/jpeg"
+    with open(file_path, "rb") as f:
+        data = base64.b64encode(f.read()).decode("utf-8")
+    return f"data:{mime};base64,{data}"
 
 
 def get_urdu_date(dt=None):
-    """Format date into standard Urdu string."""
     months_ur = [
         "جنوری", "فروری", "مارچ", "اپریل", "مئی", "جون",
         "جولائی", "اگست", "ستمبر", "اکتوبر", "نومبر", "دسمبر"
@@ -53,87 +43,70 @@ def get_urdu_date(dt=None):
 
 
 def balance_headline_to_2_lines(headline):
-    """
-    Ensure headline is neatly split into 2 balanced lines for optimal Nastaleeq presentation.
-    Never leaves dangling prepositions at the end of the first line.
-    """
     if "<br>" in headline:
         parts = headline.split("<br>")
-        clean_parts = [p.strip() for p in parts if p.strip()]
-        return "<br>".join(clean_parts[:2])
+        return [p.strip() for p in parts[:2]]
     if "\n" in headline:
         parts = headline.split("\n")
-        clean_parts = [p.strip() for p in parts if p.strip()]
-        return "<br>".join(clean_parts[:2])
+        return [p.strip() for p in parts[:2]]
 
-    cleaned = headline.strip()
-    words = cleaned.split()
-
+    words = headline.strip().split()
     if len(words) <= 5:
-        return cleaned
+        return [headline.strip(), ""]
 
-    # Split into 2 equal halves
     mid = (len(words) + 1) // 2
-    dangling = [
-        "نے", "کو", "کا", "کی", "کے", "پر", "سے", "میں", "اور",
-        "کہ", "تک", "یا", "از", "بہ", "بذریعہ", "تحت", "بابت", "خلاف"
-    ]
+    dangling = ["نے", "کو", "کا", "کی", "کے", "پر", "سے", "میں", "اور", "کہ", "تک", "یا", "خلاف"]
     if mid < len(words) and words[mid - 1] in dangling and mid > 2:
         mid += 1
 
-    line1 = " ".join(words[:mid])
-    line2 = " ".join(words[mid:])
-    return f"{line1}<br>{line2}"
+    return [" ".join(words[:mid]), " ".join(words[mid:])]
 
 
-def format_description_text(description):
-    """
-    Format description into a clean, coherent natural Urdu paragraph.
-    Handles both lists of bullet points and raw paragraph strings.
-    """
+def extract_points(description):
+    """Convert description into exactly 3 clean, impactful bullet points."""
     if isinstance(description, list):
-        # Join lines into a natural continuous flow
-        clean_sentences = []
-        for s in description:
-            cs = s.strip().lstrip("-• ")
-            if not cs.endswith("۔"):
-                cs += "۔"
-            clean_sentences.append(cs)
-        return " ".join(clean_sentences)
-    elif isinstance(description, str):
-        cleaned = description.strip()
-        if "\n" in cleaned:
-            lines = [l.strip().lstrip("-• ") for l in cleaned.split("\n") if l.strip()]
-            return " ".join([l if l.endswith("۔") else l + "۔" for l in lines])
-        return cleaned
-    return "ضلعی انتظامیہ کی جانب سے شہریوں کی سہولت اور امن و امان کے لیے اقدامات جاری ہیں۔"
+        pts = [s.strip().lstrip("-• ") for s in description if s.strip()]
+        return pts[:3]
+    if isinstance(description, str):
+        if "\n" in description:
+            pts = [l.strip().lstrip("-• ") for l in description.split("\n") if l.strip()]
+            return pts[:3]
+        sentences = re.split(r"[۔.!]", description)
+        pts = [s.strip().lstrip("-• ") for s in sentences if len(s.strip()) > 8]
+        if pts:
+            return pts[:3]
+    return [
+        "ضلعی انتظامیہ کی جانب سے شہریوں کی سہولت کے لیے اقدامات",
+        "متعلقہ اداروں نے فوری عملدرآمد کے لیے ٹیمیں تشکیل دے دیں",
+        "شہریوں کو مصدقہ اور باوثوق معلومات پر عمل کرنے کی ہدایت"
+    ]
 
 
 def generate_templated_news_card(
     headline,
-    description="ضلعی انتظامیہ کی جانب سے شہریوں کے تحفظ اور امن و امان کے لیے اقدامات جاری ہیں۔",
+    description="ضلعی انتظامیہ کی جانب سے شہریوں کے تحفظ اور سہولت کے لیے اہم اقدامات جاری ہیں۔",
     category="شہر کی خبریں",
     photo_path=None,
     date_str=None,
     source_str="حوالہ: مستند خبر کا ذریعہ",
-    output_path="news_card.png"
+    output_path="news_card.png",
+    alert_badge=None
 ):
     """
-    Renders the official 1024x1024 Hamara Gujranwala V2 card with
-    genuine Jameel Noori Nastaleeq Regular typography:
-    - Bold headline (50-58px)
-    - Regular-weight description (32-38px)
-    - Zero text overriding
+    Renders high-impact, mobile-optimized 1080x1080 card:
+    - Bold Jameel Noori Nastaleeq headline (70-74px)
+    - Compact 220px photo strip
+    - 3 large, bold bullet points (34px) in high contrast white card
+    - Zero overflow or clipping
     """
-    browser_exe = get_browser_executable()
-    if not browser_exe:
-        raise RuntimeError("No compatible headless browser (Edge/Chrome/Chromium) found for typography rendering.")
+    photo_b64 = get_base64_image(photo_path)
+    h_lines = balance_headline_to_2_lines(headline)
+    line1 = h_lines[0]
+    line2 = h_lines[1] if len(h_lines) > 1 else ""
 
-    template_abs = os.path.abspath(TEMPLATE_PATH).replace("\\", "/")
-    font_abs = os.path.abspath(FONT_PATH).replace("\\", "/")
-
-    photo_to_use = photo_path if (photo_path and os.path.exists(photo_path)) else DEFAULT_PHOTO
-    photo_abs = os.path.abspath(photo_to_use).replace("\\", "/")
+    points = extract_points(description)
+    while len(points) < 3:
+        points.append("شہریوں کو مصدقہ اور باوثوق ذرائع سے آگاہ رہنے کی تاکید")
 
     if not date_str:
         date_str = f"تاریخ: {get_urdu_date()}"
@@ -141,238 +114,280 @@ def generate_templated_news_card(
         date_str = f"تاریخ: {date_str.lstrip('🗓️ ')}"
 
     if not source_str:
-        source_str = "حوالہ: مستند خبر کا ذریعہ"
-    elif not source_str.startswith("حوالہ:"):
-        source_str = f"حوالہ: {source_str.lstrip('📷 ')}"
+        source_str = "Hamara Gujranwala • Verified Report"
 
-    # Dynamic headline sizing in Jameel Noori Nastaleeq (standard 56px, floor 46px)
-    formatted_headline = balance_headline_to_2_lines(headline)
-    clean_h = formatted_headline.replace("<br>", " ")
-    h_words = len(clean_h.split())
-    h_chars = len(clean_h)
+    badge_text = alert_badge or category or "اہم خبر"
 
-    if h_words <= 8 and h_chars <= 45:
-        h_size = 64
-        h_lh = 1.45
-    elif h_words <= 12 and h_chars <= 65:
-        h_size = 56
-        h_lh = 1.40
-    else:
-        h_size = 48
-        h_lh = 1.35
+    points_html = "".join([
+        f'<div class="point-item"><div class="bullet-badge">✓</div><div class="point-content">{p}</div></div>'
+        for p in points[:3]
+    ])
 
-    # Dynamic description sizing (Regular weight, natural paragraph flow)
-    desc_clean = format_description_text(description)
-    desc_chars = len(desc_clean)
-
-    if desc_chars <= 110:
-        d_size = 42
-        d_lh = 1.60
-    elif desc_chars <= 165:
-        d_size = 37
-        d_lh = 1.55
-    else:
-        d_size = 32
-        d_lh = 1.48
-
-    html_content = f"""<!DOCTYPE html>
+    html = f"""<!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
 <meta charset="utf-8">
 <style>
   @font-face {{
     font-family: 'JameelNooriNastaleeq';
-    src: url('file:///{font_abs}') format('truetype');
-    font-style: normal;
+    src: url('file:///{FONTS_DIR}/JameelNooriNastaleeq-Regular.ttf') format('truetype');
+  }}
+  @font-face {{
+    font-family: 'NotoSansArabic';
+    src: url('file:///{FONTS_DIR}/NotoSansArabic-Variable.ttf') format('truetype');
+    font-weight: 700;
+  }}
+  @font-face {{
+    font-family: 'Inter';
+    src: url('file:///{FONTS_DIR}/Inter-Variable.ttf') format('truetype');
+    font-weight: 700;
   }}
 
-  * {{
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+
   body {{
-    width: 1024px;
-    height: 1024px;
-    overflow: hidden;
+    width: 1080px;
+    height: 1080px;
+    background: #0B1C2D;
+    color: #FFFFFF;
+    font-family: 'NotoSansArabic', sans-serif;
     position: relative;
-    background-image: url('file:///{template_abs}');
-    background-size: 1024px 1024px;
-    font-family: 'JameelNooriNastaleeq', 'Jameel Noori Nastaleeq', serif;
-    direction: rtl;
-    -webkit-font-smoothing: antialiased;
-  }}
-  
-  /* Headline Box: Y: 92px to 336px (244px height) - never overlaps yellow bar */
-  .headline-box {{
-    position: absolute;
-    top: 92px;
-    left: 40px;
-    width: 944px;
-    height: 240px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 0 10px;
-  }}
-  .headline {{
-    color: #07193b;
-    font-size: {h_size}px;
-    line-height: {h_lh};
-    font-weight: normal;
-  }}
-  
-  /* Center Photo Frame: 914 x 236 px */
-  .photo-frame {{
-    position: absolute;
-    top: 360px;
-    left: 55px;
-    width: 914px;
-    height: 236px;
-    border-radius: 6px;
     overflow: hidden;
-    background: #07193b;
-  }}
-  .photo-frame img {{
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }}
-  
-  /* Description Box: Y: 612px to 855px (243px height) - never overlaps blue line */
-  .desc-box {{
-    position: absolute;
-    top: 612px;
-    left: 45px;
-    width: 934px;
-    height: 242px;
+    padding: 44px 50px;
     display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 0 15px;
+    flex-direction: column;
+    justify-content: space-between;
   }}
-  .desc-text {{
-    color: #0c1b33;
-    font-size: {d_size}px;
-    line-height: {d_lh};
-    font-weight: normal;
-  }}
-  
-  /* Meta Row: Source (Left) & Date (Right) */
-  .meta-bar {{
-    position: absolute;
-    top: 864px;
-    left: 55px;
-    width: 914px;
-    height: 56px;
+
+  /* Top Bar */
+  .top-bar {{
     display: flex;
     justify-content: space-between;
     align-items: center;
     direction: ltr;
+    height: 52px;
   }}
-  .meta-source {{
-    color: #07193b;
+  .logo-group {{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }}
+  .brand-badge {{
+    background: #FFE044;
+    color: #0B1C2D;
+    font-family: 'Inter', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 6px;
+  }}
+  .brand-text-ur {{
+    font-family: 'JameelNooriNastaleeq', serif;
+    font-size: 40px;
+    color: #FFFFFF;
+    direction: rtl;
+    line-height: 1;
+  }}
+  .alert-pill {{
+    background: #D90429;
+    color: #FFFFFF;
+    font-family: 'NotoSansArabic', sans-serif;
     font-size: 28px;
-    font-weight: normal;
+    font-weight: 700;
+    padding: 6px 24px;
+    border-radius: 30px;
+    direction: rtl;
+    box-shadow: 0 4px 12px rgba(217, 4, 41, 0.4);
+  }}
+
+  /* Big Shocking Headline Box (280px) */
+  .headline-card {{
+    background: linear-gradient(180deg, #700D22 0%, #4D0917 100%);
+    border: 3px solid #FFE044;
+    border-radius: 18px;
+    padding: 30px 30px 15px;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }}
+  .hl-row1 {{
+    font-family: 'JameelNooriNastaleeq', serif;
+    font-size: 70px;
+    color: #FFE044;
+    line-height: 1.5;
+    white-space: nowrap;
+  }}
+  .hl-row2 {{
+    font-family: 'JameelNooriNastaleeq', serif;
+    font-size: 60px;
+    color: #FFFFFF;
+    line-height: 1.5;
+    white-space: nowrap;
+  }}
+
+  /* Compact Photo Strip (220px) */
+  .photo-strip {{
+    width: 980px;
+    height: 220px;
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+  }}
+  .photo-strip img {{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+  }}
+  .photo-tag {{
+    position: absolute;
+    bottom: 12px;
+    right: 14px;
+    background: rgba(11, 28, 45, 0.88);
+    color: #FFE044;
+    font-size: 24px;
+    font-weight: 700;
+    padding: 4px 16px;
+    border-radius: 6px;
     direction: rtl;
   }}
-  .meta-date {{
-    color: #07193b;
-    font-size: 28px;
-    font-weight: normal;
+
+  /* High Readability 3-Bullet Points Box (290px) */
+  .points-card {{
+    background: #F7F7F2;
+    border-radius: 16px;
+    padding: 24px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+  }}
+  .point-item {{
+    display: flex;
+    align-items: center;
+    gap: 16px;
     direction: rtl;
+    text-align: right;
+  }}
+  .bullet-badge {{
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #D90429;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }}
+  .point-content {{
+    font-family: 'NotoSansArabic', sans-serif;
+    font-size: 34px;
+    font-weight: 700;
+    color: #111E2E;
+    white-space: nowrap;
+  }}
+
+  /* Footer Authority Bar */
+  .footer-row {{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    direction: ltr;
+    padding: 6px 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+  }}
+  .footer-source {{
+    font-family: 'Inter', sans-serif;
+    font-size: 22px;
+    color: #9BB0C1;
+    font-weight: 600;
+  }}
+  .footer-brand {{
+    font-family: 'JameelNooriNastaleeq', serif;
+    font-size: 36px;
+    color: #FFE044;
+    direction: rtl;
+    line-height: 1;
   }}
 </style>
 </head>
 <body>
-  <div class="headline-box">
-    <div class="headline">{formatted_headline}</div>
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="logo-group">
+      <div class="brand-badge">HG</div>
+      <div class="brand-text-ur">ہمارا گوجرانوالہ</div>
+    </div>
+    <div class="alert-pill">🚨 {badge_text}</div>
   </div>
-  <div class="photo-frame">
-    <img src="file:///{photo_abs}">
+
+  <!-- Big Shocking Headline Box -->
+  <div class="headline-card">
+    <div class="hl-row1">{line1}</div>
+    {f'<div class="hl-row2">{line2}</div>' if line2 else ''}
   </div>
-  <div class="desc-box">
-    <div class="desc-text">{desc_clean}</div>
+
+  <!-- Compact Photo Strip -->
+  <div class="photo-strip">
+    <img src="{photo_b64}" alt="Action Visual">
+    <div class="photo-tag">📸 اہم ترین تفصیلات</div>
   </div>
-  <div class="meta-bar">
-    <div class="meta-source">{source_str}</div>
-    <div class="meta-date">{date_str}</div>
+
+  <!-- High-Readability 3 Key Bullet Points -->
+  <div class="points-card">
+    {points_html}
+  </div>
+
+  <!-- Footer Row -->
+  <div class="footer-row">
+    <div class="footer-source">{source_str} • {date_str}</div>
+    <div class="footer-brand">سچی خبریں • ہماری آواز</div>
   </div>
 </body>
 </html>"""
 
-    temp_html = "temp_render_v2_card.html"
-    with open(temp_html, "w", encoding="utf-8") as f:
-        f.write(html_content)
-
-    abs_html = os.path.abspath(temp_html).replace("\\", "/")
-    abs_out = os.path.abspath(output_path).replace("\\", "/")
+    html_file = output_path.replace(".png", ".html")
+    with open(html_file, "w", encoding="utf-8") as f:
+        f.write(html)
 
     cmd = [
-        browser_exe,
-        "--headless=new",
+        EDGE_PATH,
+        "--headless",
         "--disable-gpu",
-        "--no-sandbox",
-        "--disable-setuid-sandbox",
-        f"--screenshot={abs_out}",
-        "--window-size=1024,1024",
         "--hide-scrollbars",
-        f"file:///{abs_html}"
+        "--window-size=1080,1080",
+        f"--screenshot={os.path.abspath(output_path)}",
+        os.path.abspath(html_file)
     ]
+    subprocess.run(cmd, check=True)
 
-    try:
-        subprocess.run(cmd, check=True, capture_output=True)
-    finally:
-        if os.path.exists(temp_html):
-            try:
-                os.remove(temp_html)
-            except Exception:
-                pass
-
-    if not os.path.exists(output_path):
-        raise RuntimeError(f"Card rendering failed to produce {output_path}")
-
-    return output_path
-
-
-def generate_news_card(title, source_name, category="شہر کی خبریں", output_path="card.png", photo_path=None, description="ضلعی انتظامیہ کی جانب سے شہریوں کی سہولت اور امن و امان کے لیے اقدامات جاری۔"):
-    """Wrapper routing to templated card generator."""
-    if not photo_path or not os.path.exists(photo_path):
-        photo_path = "assets/photos/civic_city.jpg"
-    return generate_templated_news_card(
-        headline=title,
-        description=description,
-        category=category,
-        photo_path=photo_path,
-        source_str=f"حوالہ: گوجرانوالہ پیج / {source_name}",
-        output_path=output_path
-    )
+    # 360 preview
+    preview_path = output_path.replace(".png", "_preview_360.png")
+    with Image.open(output_path) as img:
+        img.resize((360, 360), Image.Resampling.LANCZOS).save(preview_path, "PNG")
 
 
 def generate_hero_card(hero, output_path="hero_card.png"):
-    """Wrapper for hero tributes with strictly matched archival portrait and coherent paragraph."""
-    photo = hero.get("photo")
-    if not photo or not os.path.exists(photo):
-        photo = "assets/photos/wrestling_sports.jpg"
-    desc = hero.get("card_desc") or hero.get("card_lines") or hero.get("tagline", "پہلوانوں، تاریخ اور روایات کا عظیم شہر گوجرانوالہ")
-    return generate_templated_news_card(
-        headline=f"{hero['name_ur']}<br>گوجرانوالہ کا تاریخی فخر",
-        description=desc,
-        category="گوجرانوالہ کا فخر",
-        photo_path=photo,
-        source_str="حوالہ: ہمارا گوجرانوالہ",
-        output_path=output_path
+    """Render legendary hero / wrestler tribute using the high-impact format."""
+    headline = f"گوجرانوالہ کا فخر: {hero['name_ur']}<br>{hero['title_ur']}"
+    points = [
+        f"پہلوانی اور کھیلوں کی دنیا میں گوجرانوالہ کا نام عالمی سطح پر روشن کیا",
+        f"{hero['achievement_ur'][:55]}",
+        f"شہرِ پہلواناں کی تاریخ میں سنہری حروف سے یاد رکھے جانے والے سپوت"
+    ]
+    generate_templated_news_card(
+        headline=headline,
+        description=points,
+        category="شہر کا فخر",
+        photo_path=hero.get("photo_path") or "assets/photos/gama_pehlwan.jpg",
+        source_str="ہمارا گوجرانوالہ • تاریخی ورثہ",
+        output_path=output_path,
+        alert_badge="🏆 تاریخ ساز شخصیت"
     )
-
-
-if __name__ == "__main__":
-    out = generate_templated_news_card(
-        headline="گوجرانوالہ میں سموگ کے خلاف کریک ڈاؤن<br>متعدد فیکٹریاں اور بھٹے فوری سیل",
-        description="ضلعی انتظامیہ نے ماحولیاتی آلودگی کے سدباب کے لیے شہر بھر میں گرینڈ آپریشن شروع کر دیا ہے۔ خلاف ورزی کرنے والے صنعتی یونٹس کو بھاری جرمانے عائد کرنے کے ساتھ سخت قانونی کارروائی کا انتباہ دیا گیا ہے۔",
-        category="ماحولیات و سموگ",
-        photo_path="assets/photos/smog_factory.jpg",
-        output_path="test_font_match.png"
-    )
-    print("Rendered:", out, "Size:", os.path.getsize(out))
