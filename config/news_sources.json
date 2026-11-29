@@ -1,0 +1,193 @@
+{
+  "last_updated": "2026-11-29T13:55:00+05:00",
+  "local_lead_and_community_sources": [
+    {
+      "source_id": "lead_g360",
+      "name": "Gujranwala 360° (گوجرانوالہ 360°)",
+      "url": "https://www.facebook.com/Gujranwala360Official",
+      "category": "External Local Lead / Community Page",
+      "coverage_area": "Gujranwala city, civic events, traffic, local news alerts",
+      "verification_method": "Cross-check with official public agency notices before reporting",
+      "monitoring_method": "Public Page Feed / Facebook Page Notification Webhook",
+      "notes": "Treated strictly as external tip/lead source. Its branding/logo must never appear in Hamara Gujranwala posts."
+    },
+    {
+      "source_id": "lead_hamara_gujranwala_group",
+      "name": "Hamara Gujranwala Community Network",
+      "url": "https://www.facebook.com/groups/hamaragujranwalacity",
+      "category": "Community Group & Tips",
+      "coverage_area": "Citizen complaints, road blockages, localized power cuts, community tips",
+      "verification_method": "Direct reporter verification and witness corroboration",
+      "monitoring_method": "Group Activity Stream / Direct Message Tips",
+      "notes": "Source for citizen-submitted breaking tips. Must be corroborated before publication."
+    },
+    {
+      "source_id": "lead_gujranwala_updates",
+      "name": "Gujranwala City News & Updates",
+      "url": "https://www.facebook.com/GujranwalaCityUpdates",
+      "category": "Local Digital Portal",
+      "coverage_area": "Gujranwala district, Kamoke, Wazirabad, Ghakhar Mandi",
+      "verification_method": "Editorial cross-reference with official FIRs and press statements",
+      "monitoring_method": "Public Feed Check",
+      "notes": "Secondary local news aggregator."
+    }
+  ],
+  "official_public_agencies": [
+    {
+      "source_id": "gov_dc_gujranwala",
+      "name": "District Administration / DC Office Gujranwala",
+      "url": "https://gujranwala.punjab.gov.pk/",
+      "social_url": "https://www.facebook.com/DCGujranwalaOfficial",
+      "category": "District Administration",
+      "coverage_area": "Official Section 144 orders, public holidays, price control, smog emergency orders, civic administration",
+      "verification_method": "Official gazette notifications, official DC letterhead press releases",
+      "monitoring_method": "Official Portal RSS / Official Facebook Page Public Follows",
+      "notes": "Primary authority for official government directives and emergency announcements."
+    },
+    {
+      "source_id": "gov_ctp_gujranwala",
+      "name": "City Traffic Police (CTP) Gujranwala",
+      "url": "https://ctp.punjab.gov.pk/",
+      "social_url": "https://www.facebook.com/CityTrafficPoliceGujranwalaOfficial",
+      "category": "Traffic & Road Safety",
+      "coverage_area": "GT Road, bypasses, flyovers, city intersections, fog advisories, driving license updates",
+      "verification_method": "Official CTP press releases and CTO Gujranwala verified statements",
+      "monitoring_method": "CTP Daily Radio Broadcast Feed / Public Social Media Monitoring",
+      "notes": "Primary authority for road closures, diversions, and visibility reports."
+    },
+    {
+      "source_id": "gov_rescue_1122",
+      "name": "Punjab Emergency Service (Rescue 1122) Gujranwala",
+      "url": "https://rescue.gov.pk/",
+      "social_url": "https://www.facebook.com/Rescue1122PunjabOfficial",
+      "category": "Emergency & Disaster Management",
+      "coverage_area": "Accidents, fire emergencies, building collapses, hospital transfers, disaster rescue",
+      "verification_method": "Daily official emergency incident logs and District Emergency Officer releases",
+      "monitoring_method": "1122 Daily Media Bulletin / Central Operations Log",
+      "notes": "Primary authority for casualty figures and incident rescue status. Preliminary figures must be labeled preliminary."
+    },
+    {
+      "source_id": "gov_pfa_gujranwala",
+      "name": "Punjab Food Authority (PFA) Gujranwala",
+      "url": "https://pfa.gop.pk/",
+      "social_url": "https://www.facebook.com/PunjabFoodAuthorityOfficial",
+      "category": "Food Safety & Public Health",
+      "coverage_area": "Food inspections, dairy testing, factory raids, adulteration crackdowns",
+      "verification_method": "PFA DG and Director Operations official inspection reports and enforcement notices",
+      "monitoring_method": "Official Press Release Feed / Public Facebook Page Alerts",
+      "notes": "Primary authority for food raid seizures and factory sealing."
+    },
+    {
+      "source_id": "gov_gepco",
+      "name": "Gujranwala Electric Power Company (GEPCO)",
+      "url": "https://gepco.com.pk/",
+      "social_url": "https://www.facebook.com/GEPCOOfficialPR",
+      "category": "Public Utilities & Electricity",
+      "coverage_area": "Power distribution across Gujranwala, Sialkot, Gujrat, Hafizabad, Narowal, Mandi Bahauddin",
+      "verification_method": "GEPCO Public Relations Director statements and planned shutdown schedules",
+      "monitoring_method": "GEPCO Website Power Outage Feed / Official Media Releases",
+      "notes": "Primary authority for grid station upgrades, feeder maintenance, and electricity tariff notices."
+    },
+    {
+      "source_id": "gov_dhq_hospital",
+      "name": "DHQ Teaching Hospital Gujranwala / Primary & Secondary Healthcare",
+      "url": "https://pshealthpunjab.gov.pk/",
+      "social_url": "https://www.facebook.com/DHQTeachingHospitalGujranwala",
+      "category": "Public Healthcare & Free Services",
+      "coverage_area": "Free OPD clinics, medicine availability, hospital emergency wards, vaccination campaigns",
+      "verification_method": "Medical Superintendent (MS) office notifications and Healthcare Department Punjab bulletins",
+      "monitoring_method": "Health Department Portal / Hospital Public Noticeboard",
+      "notes": "Primary source for free public healthcare clinics, epidemic advisories, and diagnostic facilities."
+    },
+    {
+      "source_id": "gov_epd_punjab",
+      "name": "Environment Protection Department (EPD) Punjab",
+      "url": "https://epd.punjab.gov.pk/",
+      "social_url": "https://www.facebook.com/EPDPunjabOfficial",
+      "category": "Environmental Monitoring & AQI",
+      "coverage_area": "Air Quality Index (AQI), PM2.5, industrial emissions inspections, smog control",
+      "verification_method": "Official EPD Ambient Air Monitoring Network data & AirVisual station telemetry",
+      "monitoring_method": "Government Environmental Air Quality API / Daily Morning Air Bulletin",
+      "notes": "Station and observation time must always be explicitly stated."
+    },
+    {
+      "source_id": "gov_nhmp",
+      "name": "National Highways & Motorway Police (NHMP)",
+      "url": "https://nhmp.gov.pk/",
+      "social_url": "https://www.facebook.com/NHMPOfficial",
+      "category": "National Highways & Motorway Safety",
+      "coverage_area": "Sialkot-Lahore Motorway (M-11), Lahore-Islamabad Motorway (M-2), GT Road (N-5)",
+      "verification_method": "NHMP Central Control Room fog alerts and motorway closure bulletins",
+      "monitoring_method": "Hamsafar App Live Feed / 130 Helpline Dispatch / Official Social Feeds",
+      "notes": "Primary authority for M-11 zero-visibility closures and diversion routes."
+    },
+    {
+      "source_id": "gov_gcci",
+      "name": "Gujranwala Chamber of Commerce and Industry (GCCI)",
+      "url": "https://gcci.org.pk/",
+      "social_url": "https://www.facebook.com/GCCIOfficial",
+      "category": "Business, Industry & Employment",
+      "coverage_area": "Gujranwala sanitaryware, pottery, cutlery, motors/pumps, metal industries, trade exhibitions",
+      "verification_method": "GCCI President statements, industrial survey publications",
+      "monitoring_method": "GCCI Official Press Section",
+      "notes": "Primary source for local economic growth, industrial achievements, and job fairs."
+    }
+  ],
+  "national_and_international_established_newsrooms": [
+    {
+      "source_id": "news_dawn_urdu",
+      "name": "Dawn News Urdu",
+      "url": "https://www.dawnnews.tv/",
+      "category": "Established National Newsroom",
+      "coverage_area": "Pakistan national policy, supreme court, national economic/scientific breakthroughs, Punjab reporting",
+      "verification_method": "Fact-checked journalism with editorial standards",
+      "monitoring_method": "RSS Feed (`https://www.dawnnews.tv/feeds/home/`) / Breaking News Alerts",
+      "notes": "Authoritative corroboration for major national and international developments."
+    },
+    {
+      "source_id": "news_express_urdu",
+      "name": "Daily Express Urdu",
+      "url": "https://www.express.pk/",
+      "category": "National Newspaper & Punjab Bureau",
+      "coverage_area": "Gujranwala local bureau reporting, Punjab crime, education, local politics",
+      "verification_method": "Accredited Gujranwala bureau reporters",
+      "monitoring_method": "RSS Feed (`https://www.express.pk/feed/`) / Gujranwala City Tag",
+      "notes": "Strong local Gujranwala correspondent network."
+    },
+    {
+      "source_id": "news_dunya_urdu",
+      "name": "Dunya News",
+      "url": "https://urdu.dunyanews.tv/",
+      "category": "National Broadcast Newsroom",
+      "coverage_area": "Central Punjab, live video dispatches from Gujranwala press club",
+      "verification_method": "On-ground broadcast correspondents",
+      "monitoring_method": "RSS Feed / Live Ticker Monitoring",
+      "notes": "Fastest confirmation for developing local road and civic incidents."
+    },
+    {
+      "source_id": "news_jang_geo",
+      "name": "Jang / Geo News Urdu",
+      "url": "https://jang.com.pk/",
+      "category": "National Daily Newspaper",
+      "coverage_area": "National science & technology achievements, sports victories, Pakistan-wide impact",
+      "verification_method": "National editorial desk",
+      "monitoring_method": "RSS Feed (`https://jang.com.pk/rss/1/1`)",
+      "notes": "Verification benchmark for national milestones (e.g., SUPARCO satellite, Olympic/sports medals)."
+    },
+    {
+      "source_id": "nat_suparco",
+      "name": "SUPARCO (Pakistan Space & Upper Atmosphere Research Commission)",
+      "url": "https://suparco.gov.pk/",
+      "social_url": "https://www.facebook.com/SUPARCOofficial",
+      "category": "National Science & Space Technology",
+      "coverage_area": "Satellite launches, space research, remote sensing, atmospheric research",
+      "verification_method": "Official government gazette and SUPARCO Director Media statements",
+      "monitoring_method": "SUPARCO Press Portal",
+      "notes": "Primary authority for Pakistani space missions and Earth observation satellite releases."
+    }
+  ],
+  "monitoring_limitations_and_fallback": {
+    "api_access_limitations": "Direct headless scraping of pages gated by interactive CAPTCHAs is restricted per system guidelines. When private Facebook Graph API tokens expire, monitoring falls back to authorized public RSS feeds, official agency websites, public press releases, and authorized webhook subscriptions.",
+    "attribution_policy": "Always cite primary source (e.g. Punjab Food Authority, Rescue 1122, EPD Punjab) with PKT verification timestamp in post records."
+  }
+}

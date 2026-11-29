@@ -199,46 +199,13 @@ def run_culture_post(poster):
 
 
 def run_approved_post(poster):
-    """Publish the user-approved news post immediately."""
-    print("📢 Publishing user-approved Smog Crackdown Post...")
-    card_path = "assets/todays_approved_card.png"
-    if not os.path.exists(card_path):
-        card_path = "news_card.png"
-        generate_templated_news_card(
-            headline="گوجرانوالہ میں سموگ پر ایکشن\nمتعدد فیکٹریاں اور بھٹے سیل",
-            description="ضلعی انتظامیہ نے فضائی آلودگی کے خاتمے اور شہریوں کی صحت کے تحفظ کے لیے گرینڈ آپریشن شروع کر دیا ہے۔ دھواں چھوڑنے والی فیکٹریوں اور بھٹوں کو سیل کر کے مالکان کو بھاری جرمانے عائد کر دیے گئے ہیں۔",
-            category="اہم خبر",
-            photo_path="assets/smog_photo_1.jpg",
-            date_str=get_urdu_date(),
-            source_str="حوالہ: گوجرانوالہ پیج / ایکسپریس نیوز",
-            output_path=card_path
-        )
-
-    caption = """🚨 گوجرانوالہ اہم خبر | تازہ ترین اپڈیٹ
-━━━━━━━━━━━━━━━━━━━━
-
-📢 گوجرانوالہ میں سموگ اور فضائی آلودگی کے خلاف بڑا ایکشن، متعدد بھٹے اور فیکٹریاں سیل
-
-تفصیلات کے مطابق:
-گوجرانوالہ اور گردونواح میں ماحولیاتی تحفظ اور سموگ کے تدارک کے لیے ضلعی انتظامیہ اور محکمہ تحفظِ ماحول کی جانب سے گرینڈ آپریشن شروع کر دیا گیا ہے۔ حکومتی احکامات کی خلاف ورزی کرنے والے صنعتی یونٹس، بھٹوں اور دھواں چھوڑنے والی گاڑیوں کے خلاف بلا امتیاز کارروائیاں جاری ہیں۔
-
-📌 مصدقہ حوالہ: گوجرانوالہ پیج / ایکسپریس نیوز
-🗓️ تاریخ: 02 نومبر 2026ء
-
-⚠️ شہریوں سے گزارش ہے کہ سموگ سے بچاؤ کے لیے حفاظتی تدابیر اختیار کریں اور ماحولیاتی ضوابط کی پاسداری کریں۔
-
-💬 گوجرانوالہ کے شہریوں کی انتظامیہ کے اس اقدام کے بارے میں کیا رائے ہے؟ کمنٹس میں ضرور بتائیں۔
-
-━━━━━━━━━━━━━━━━━━━━
-👉 گوجرانوالہ کی ہر گلی، ہر چوک اور ہر لمحے کی سچی خبر سب سے پہلے حاصل کرنے کے لیے ہمارے پیج 'Hamara Gujranwala' کو لائک اور فالو کریں!
-
-#HamaraGujranwala #GujranwalaNews #Gujranwala #گوجرانوالہ #گوجرانوالہ_اپڈیٹس #SmogUpdate #HamaraGujranwalaOfficial"""
-
-    res = poster.post_photo(card_path, caption)
+    """Publish the user-approved Hamara Gujranwala news post."""
+    from publish_hg_edition import publish_post_by_id
+    res = publish_post_by_id(post_id=1, poster=poster)
     log_daily_event(
-        "User-Approved News Post",
-        "Topic: Smog and Air Pollution Crackdown in Gujranwala",
-        post_id=res.get("post_id") or res.get("id")
+        "Hamara Gujranwala AQI Alert Post",
+        "AQI 318 Hazardous Alert with citizen advisories",
+        post_id=res.get("post_id") or res.get("id") if res else None
     )
     return res
 
