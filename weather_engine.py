@@ -19,6 +19,7 @@ if sys.stdout.encoding != 'utf-8':
         pass
 
 from card_generator import generate_templated_news_card, get_urdu_date
+from designer_pro_engine import render_pro_weather_card, render_pro_aqi_card
 
 
 GUJRANWALA_LAT = 32.1877
@@ -165,19 +166,48 @@ def craft_weather_package():
 
 
 def run_weather_post(poster):
-    """Generate weather card on official V2 template and publish to Facebook."""
+    """Generate weather card on professional designer template and publish to Facebook."""
     print("🌤️ Generating Daily Morning Weather & Smog Forecast for Gujranwala...")
     pkg = craft_weather_package()
+    data = pkg["data"]
 
     temp_card = "temp_weather_card.png"
-    generate_templated_news_card(
-        headline=pkg["headline_ur"],
-        description=pkg["desc_text"],
-        category="موسم اور اسموگ",
-        photo_path=pkg["photo_path"],
-        source_str="حوالہ: محکمہ موسمیات و ماحولیات",
-        output_path=temp_card
-    )
+    now = datetime.now()
+    days_ur = ["پیر", "منگل", "بدھ", "جمعرات", "جمعہ", "ہفتہ", "اتوار"]
+    day_name = days_ur[now.weekday()]
+    months_ur = [
+        "جنوری", "فروری", "مارچ", "اپریل", "مئی", "جون",
+        "جولائی", "اگست", "ستمبر", "اکتوبر", "نومبر", "دسمبر"
+    ]
+    date_ur = f"{day_name}، {now.day:02d} {months_ur[now.month - 1]} {now.year}ء"
+
+    if data.get("us_aqi", 0) >= 200:
+        # High smog emergency layout (matching user reference)
+        render_pro_aqi_card(
+            date_ur=f"{now.day:02d} {months_ur[now.month - 1]} {now.year}ء",
+            time_ur=now.strftime("%I:%M %p").replace("AM", "صبح").replace("PM", "شام"),
+            aqi_value=str(data["us_aqi"]),
+            status_ur="انتہائی مضر",
+            status_en="Hazardous",
+            pm25_val=f"{data['pm25']} µg/m³",
+            temp_val=f"{data['temp_curr']}°C",
+            wind_val=f"{data['wind_speed']} km/h",
+            humidity_val=f"{data['humidity']}%",
+            output_png=temp_card
+        )
+    else:
+        # Standard professional weather forecast layout (matching user reference)
+        render_pro_weather_card(
+            date_ur=date_ur,
+            weather_condition=data["w_desc"],
+            max_temp=f"{data['temp_max']}°C",
+            min_temp=f"{data['temp_min']}°C",
+            rain_prob=f"{data['rain_prob']}%",
+            humidity=f"{data['humidity']}%",
+            wind_speed=f"{data['wind_speed']} km/h",
+            warning_text="صبح اور رات دھند/اسمگ کا امکان، سفر میں احتیاط کریں۔" if data["humidity"] > 60 else "شہریوں کو مصدقہ موسمیاتی معلومات پر عمل کرنے کی ہدایت۔",
+            output_png=temp_card
+        )
 
     res = poster.post_photo(temp_card, pkg["caption"])
 

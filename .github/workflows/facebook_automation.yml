@@ -24,6 +24,7 @@ on:
           - 'news'
           - 'hero'
           - 'culture'
+          - 'text'
           - 'approved'
           - 'stats'
 

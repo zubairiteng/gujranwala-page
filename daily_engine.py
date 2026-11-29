@@ -26,6 +26,7 @@ from fb_poster import FacebookPoster
 from heroes_bank import get_unposted_hero
 from news_aggregator import fetch_gujranwala_news, load_history, save_history
 from weather_engine import run_weather_post
+from fb_text_posts import publish_colored_text_status, get_daily_text_post
 
 LOGS_DIR = "daily_logs"
 
@@ -242,6 +243,18 @@ def run_approved_post(poster):
     return res
 
 
+def run_text_post(poster):
+    """Publish short status update to Facebook Page feed to trigger native colored background card."""
+    print("📝 Preparing Facebook Native Colored Background Text Post...")
+    res, msg = publish_colored_text_status(poster=poster)
+    log_daily_event(
+        "Colored Background Text Status",
+        f"**Content:** {msg}",
+        post_id=res.get("post_id") or res.get("id")
+    )
+    return res
+
+
 def determine_auto_action():
     """
     Determine scheduled action based on current Pakistan hour (PKT):
@@ -272,7 +285,7 @@ def main():
     parser = argparse.ArgumentParser(description="Hamara Gujranwala Facebook Automation Engine")
     parser.add_argument(
         "--action",
-        choices=["auto", "approved", "weather", "news", "hero", "culture", "stats"],
+        choices=["auto", "approved", "weather", "news", "hero", "culture", "text", "stats"],
         default="auto",
         help="Action to execute"
     )
@@ -306,6 +319,8 @@ def main():
         res = run_hero_post(poster)
     elif action == "culture":
         res = run_culture_post(poster)
+    elif action == "text":
+        res = run_text_post(poster)
     else:
         print(f"Unknown action: {action}")
         sys.exit(1)
