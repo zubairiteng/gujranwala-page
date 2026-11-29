@@ -198,15 +198,17 @@ def run_culture_post(poster):
     return res
 
 
-def run_approved_post(poster):
+def run_approved_post(poster, post_id=1):
     """Publish the user-approved Hamara Gujranwala news post."""
-    from publish_hg_edition import publish_post_by_id
-    res = publish_post_by_id(post_id=1, poster=poster)
-    log_daily_event(
-        "Hamara Gujranwala AQI Alert Post",
-        "AQI 318 Hazardous Alert with citizen advisories",
-        post_id=res.get("post_id") or res.get("id") if res else None
-    )
+    from publish_hg_edition import publish_post_by_id, HG_POSTS
+    item = next((x for x in HG_POSTS if x["id"] == post_id), None)
+    res = publish_post_by_id(post_id=post_id, poster=poster)
+    if res and item:
+        log_daily_event(
+            f"Hamara Gujranwala Post #{post_id} - {item['category']}",
+            f"{item['title']} ({item['image_path']})",
+            post_id=res.get("post_id") or res.get("id")
+        )
     return res
 
 
@@ -256,6 +258,12 @@ def main():
         default="auto",
         help="Action to execute"
     )
+    parser.add_argument(
+        "--post-id",
+        type=int,
+        default=1,
+        help="Post ID (1-6) to publish when action is approved"
+    )
     args = parser.parse_args()
 
     poster = FacebookPoster()
@@ -279,7 +287,7 @@ def main():
             post_id=res.get("post_id") or res.get("id")
         )
     elif action == "approved":
-        res = run_approved_post(poster)
+        res = run_approved_post(poster, post_id=args.post_id)
     elif action == "news":
         res = run_news_post(poster)
     elif action == "hero":

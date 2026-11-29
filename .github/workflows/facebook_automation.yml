@@ -16,17 +16,22 @@ on:
       action:
         description: 'Posting Action to Execute'
         required: true
-        default: 'auto'
+        default: 'approved'
         type: choice
         options:
+          - 'approved'
           - 'auto'
           - 'weather'
           - 'news'
           - 'hero'
           - 'culture'
           - 'text'
-          - 'approved'
           - 'stats'
+      post_id:
+        description: 'Post ID (1-6) for approved action'
+        required: false
+        default: '1'
+        type: string
 
 permissions:
   contents: write
@@ -64,7 +69,7 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
           if [ "${{ github.event_name }}" == "workflow_dispatch" ]; then
-            python daily_engine.py --action ${{ inputs.action }}
+            python daily_engine.py --action ${{ inputs.action }} --post-id ${{ inputs.post_id || '1' }}
           else
             python daily_engine.py --action auto
           fi
