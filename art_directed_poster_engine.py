@@ -55,6 +55,10 @@ def get_base64_image(file_path):
 
 
 def render_poster(html_content, output_png, width=1080, height=1350):
+    # Mandatory Font Pre-Render Verification
+    from verify_poster_export import verify_fonts_pre_render
+    verify_fonts_pre_render()
+
     os.makedirs(os.path.dirname(os.path.abspath(output_png)), exist_ok=True)
     html_file = output_png.replace(".png", ".html")
     with open(html_file, "w", encoding="utf-8") as f:
@@ -373,26 +377,40 @@ def render_art_post_1_aqi(output_png="renders_art/post_1_aqi_alert.png"):
 # ==============================================================================
 # POST 2: ROAD CLOSURE & FOG ALERT — DIAGONAL ROUTE LINE WITH DIVERSION STRIP
 # ==============================================================================
+# POST 2: TRAFFIC & ROAD CLOSURE — DIAGONAL WARNING DIVISION WITH FULL INSETS
+# ==============================================================================
 def render_art_post_2_traffic(output_png="renders_art/post_2_traffic_fog.png"):
     bg_b64 = get_base64_image("assets/photos/gt_road_fog_traffic.jpg")
 
     html = f"""<!DOCTYPE html>
-<html lang="ur" dir="rtl">
+<html lang="ur" dir="rtl" style="margin:0;padding:0;width:1080px;height:1350px;overflow:hidden;">
 <head>
 <meta charset="utf-8">
 <style>
   {FONTS_CSS}
   * {{ box-sizing: border-box; margin: 0; padding: 0; }}
-  body {{
+  html, body {{
     width: 1080px;
     height: 1350px;
-    position: relative;
+    margin: 0;
+    padding: 0;
     overflow: hidden;
+    position: relative;
     background: #0F0402;
     color: #FFFFFF;
   }}
 
-  /* Full-Bleed Road Imagery */
+  /* Canvas Root container strictly bound to 1080x1350 with hidden overflow */
+  .canvas {{
+    width: 1080px;
+    height: 1350px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+  }}
+
+  /* Full-Bleed Road Imagery extending to edges */
   .bg-road {{
     position: absolute;
     top: 0;
@@ -401,74 +419,26 @@ def render_art_post_2_traffic(output_png="renders_art/post_2_traffic_fog.png"):
     height: 780px;
     object-fit: cover;
     object-position: center 35%;
-    filter: brightness(0.75) contrast(1.1);
+    filter: brightness(0.72) contrast(1.15);
   }}
 
-  /* Top Vignette */
+  /* Top Vignette for Contrast */
   .top-gradient {{
     position: absolute;
     top: 0;
     left: 0;
     width: 1080px;
-    height: 300px;
-    background: linear-gradient(180deg, rgba(15, 4, 2, 0.9) 0%, rgba(15, 4, 2, 0) 100%);
+    height: 350px;
+    background: linear-gradient(180deg, rgba(15, 4, 2, 0.95) 0%, rgba(15, 4, 2, 0.5) 70%, rgba(15, 4, 2, 0) 100%);
+    z-index: 2;
   }}
 
-  /* DIAGONAL ROUTE DIVISION SLICE (Cutting across canvas) */
-  .diagonal-slice {{
-    position: absolute;
-    top: 680px;
-    left: -50px;
-    width: 1180px;
-    height: 180px;
-    background: #FACC15;
-    transform: rotate(-5deg);
-    box-shadow: 0 10px 40px rgba(0,0,0,0.8);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 8;
-  }}
-  .diag-inner {{
-    transform: rotate(5deg);
-    display: flex;
-    align-items: baseline;
-    gap: 20px;
-    color: #0F0402;
-  }}
-  .diag-label {{
-    font-family: 'ULSajidHeading', sans-serif;
-    font-size: 52px;
-    font-weight: 800;
-  }}
-  .diag-val {{
-    font-family: 'BarlowCondensed', sans-serif;
-    font-size: 68px;
-    font-weight: 800;
-    letter-spacing: -1px;
-  }}
-
-  /* Bottom Deep Solid Field */
-  .bottom-field {{
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 1080px;
-    height: 540px;
-    background: #140401;
-    z-index: 5;
-    padding: 130px 44px 30px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }}
-
-  /* Brand Mark */
+  /* Brand Mark with >= 48px Inset */
   .brand-bar {{
     position: absolute;
-    top: 36px;
-    right: 44px;
-    z-index: 10;
+    top: 48px;
+    right: 56px;
+    z-index: 20;
     display: flex;
     align-items: center;
     gap: 10px;
@@ -483,9 +453,9 @@ def render_art_post_2_traffic(output_png="renders_art/post_2_traffic_fog.png"):
 
   .route-badge {{
     position: absolute;
-    top: 36px;
-    left: 44px;
-    z-index: 10;
+    top: 48px;
+    left: 56px;
+    z-index: 20;
     background: rgba(15, 4, 2, 0.9);
     border: 1.5px solid #FACC15;
     color: #FACC15;
@@ -496,36 +466,95 @@ def render_art_post_2_traffic(output_png="renders_art/post_2_traffic_fog.png"):
     border-radius: 6px;
   }}
 
-  /* Headline Floating over Imagery */
+  /* Headline Floating with >= 48px Inset (right: 56px, left: 56px) */
   .headline-box {{
     position: absolute;
-    top: 130px;
-    right: 44px;
-    width: 990px;
-    z-index: 10;
+    top: 135px;
+    right: 56px;
+    left: 56px;
+    z-index: 20;
     text-align: right;
   }}
   .headline {{
     font-family: 'ULSajidHeading', sans-serif;
-    font-size: 80px;
+    font-size: 76px;
     color: #FFFFFF;
     line-height: 1.25;
     text-shadow: 0 4px 18px rgba(0,0,0,0.95);
+    padding-right: 6px; /* safe ink clearance for rightmost glyph 'ش' */
   }}
 
-  /* Supporting Diversion Strip */
+  /* Diagonal Slice Container: CLIPPED inside canvas to prevent RTL horizontal scroll */
+  .diagonal-wrap {{
+    position: absolute;
+    top: 670px;
+    left: 0;
+    width: 1080px;
+    height: 200px;
+    overflow: hidden;
+    z-index: 8;
+  }}
+  .diagonal-slice {{
+    position: absolute;
+    top: 10px;
+    left: -60px;
+    width: 1200px;
+    height: 170px;
+    background: #FACC15;
+    transform: rotate(-4.5deg);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }}
+  .diag-inner {{
+    transform: rotate(4.5deg);
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    color: #0F0402;
+  }}
+  .diag-label {{
+    font-family: 'ULSajidHeading', sans-serif;
+    font-size: 50px;
+    font-weight: 800;
+  }}
+  .diag-val {{
+    font-family: 'BarlowCondensed', sans-serif;
+    font-size: 68px;
+    font-weight: 800;
+    letter-spacing: -1px;
+  }}
+
+  /* Bottom Deep Solid Field with >= 48px Inset */
+  .bottom-field {{
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 1080px;
+    height: 520px;
+    background: #140401;
+    z-index: 5;
+    padding: 110px 56px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }}
+
   .diversion-copy {{
     font-family: 'AlQalamTajNastaleeq', serif;
-    font-size: 50px;
+    font-size: 48px;
     color: #FFFFFF;
-    line-height: 1.4;
+    line-height: 1.45;
+    text-align: right;
+    padding-right: 4px;
   }}
 
   .helpline-row {{
     background: #DC2626;
     color: #FFFFFF;
-    padding: 12px 24px;
-    border-radius: 10px;
+    padding: 14px 28px;
+    border-radius: 12px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -538,7 +567,7 @@ def render_art_post_2_traffic(output_png="renders_art/post_2_traffic_fog.png"):
   }}
   .hl-num {{
     font-family: 'BarlowCondensed', sans-serif;
-    font-size: 44px;
+    font-size: 46px;
     font-weight: 800;
     color: #FFE044;
     direction: ltr;
@@ -546,6 +575,7 @@ def render_art_post_2_traffic(output_png="renders_art/post_2_traffic_fog.png"):
 </style>
 </head>
 <body>
+<div class="canvas">
   <img class="bg-road" src="{bg_b64}" alt="Foggy Road Traffic">
   <div class="top-gradient"></div>
 
@@ -560,25 +590,28 @@ def render_art_post_2_traffic(output_png="renders_art/post_2_traffic_fog.png"):
     <div class="headline">شدید دھند: موٹروے اور جی ٹی روڈ پر الرٹ</div>
   </div>
 
-  <!-- DIAGONAL WARNING DIVIDER -->
-  <div class="diagonal-slice">
-    <div class="diag-inner">
-      <span class="diag-label">⚠️ حدِ نگاہ:</span>
-      <span class="diag-val">0 تا 15 میٹر</span>
-      <span class="diag-label">(کامونکی تا وزیر آباد)</span>
+  <!-- CLIPPED DIAGONAL WARNING DIVIDER -->
+  <div class="diagonal-wrap">
+    <div class="diagonal-slice">
+      <div class="diag-inner">
+        <span class="diag-label">⚠️ حدِ نگاہ:</span>
+        <span class="diag-val">0 تا 15 میٹر</span>
+        <span class="diag-label">(کامونکی تا وزیر آباد)</span>
+      </div>
     </div>
   </div>
 
   <!-- BOTTOM RECTANGULAR STRIP FOR ESSENTIAL DIVERSION -->
   <div class="bottom-field">
     <div class="diversion-copy">
-      سیالکوٹ لاہور موٹروے اور جی ٹی روڈ پر فوگ اسکواڈز تعینات کر دیے گئے ہیں۔ گاڑیوں کے درمیان محفوظ فاصلہ رکھیں اور فوگ لائٹس کا مسلسل استعمال کریں۔
+      سیالکوٹ لاہور موٹروے اور جی ٹی روڈ پر فوگ اسکوڈز تعینات کر دیے گئے ہیں۔ گاڑیوں کے درمیان محفوظ فاصلہ رکھیں اور فوگ لائٹس کا مسلسل استعمال کریں۔
     </div>
     <div class="helpline-row">
       <span class="hl-text">ہنگامی مدد و معلومات کے لیے رابطہ:</span>
       <span class="hl-num">ٹریفک 1915 • موٹروے 130</span>
     </div>
   </div>
+</div>
 </body>
 </html>"""
     return render_poster(html, output_png)
