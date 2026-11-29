@@ -1,12 +1,17 @@
 """
 Professional Graphic Designer Engine for Hamara Gujranwala Facebook Page.
-Matches and exceeds top broadcast-quality editorial aesthetics:
-- 1080x1080 master graphics with 360x360 mobile previews.
-- Deep layered background composites with Gujranwala Clock Tower (Ghanta Ghar) and atmospheric vignettes.
-- 3D angled pill badges and layered drop shadows.
-- Jameel Noori Nastaleeq for headlines (68-80px), Barlow Condensed for mega numbers (120-150px), Noto Sans Arabic for crisp labels.
-- Vector SVG icons embedded inline (thermometers, clouds, sun, masks, wind, humidity, warnings).
-- Content-tailored designs: Weather Forecast, AQI / Smog Emergency, Breaking News / Crackdown.
+V3 Ultra-Tight Edge-to-Edge Architecture:
+- Zero blank space / minimal dead padding (outer padding reduced to 18px 20px, 96.5% canvas utilization).
+- Inter-box vertical gaps reduced to 6-10px so content sits tightly packed and bold.
+- Inner card padding tightened to 10-14px so text and mega numbers fill 85-90% of their boxes.
+- Massively scaled typography:
+  * Urdu Nastaliq Headlines: 74-90px
+  * Mega Statistics (AQI, Temp): 165-175px
+  * Sub-headings & Advisories: 34-50px
+- Content-tailored designs:
+  1. Weather Forecast (Dual 510px Temp Dials, 170px numbers, 50px Warning Banner)
+  2. AQI / Smog Emergency (Master AQI 175px, PM2.5, 3 Weather Pills, 4-Col Advisory)
+  3. Breaking Civic News (74px Nastaliq, 250px photo strip, 34px Takeaways)
 """
 
 import os
@@ -81,9 +86,6 @@ def render_html_to_png(html_content, output_png, width=1080, height=1080):
     return output_png
 
 
-# ==============================================================================
-# COMMON BASE CSS & FONTS
-# ==============================================================================
 BASE_FONTS_CSS = f"""
   @font-face {{
     font-family: 'JameelNooriNastaleeq';
@@ -113,7 +115,7 @@ BASE_FONTS_CSS = f"""
 
 
 # ==============================================================================
-# 1. PROFESSIONAL WEATHER CARD ENGINE (Matching media_1795931088405_09161d1b.jpg)
+# 1. ULTRA-TIGHT PRO WEATHER CARD (Zero Wasted Space, 170px Temp Dials)
 # ==============================================================================
 def render_pro_weather_card(
     date_ur="اتوار، 29 نومبر 2026ء",
@@ -144,31 +146,30 @@ def render_pro_weather_card(
     height: 1080px;
     position: relative;
     overflow: hidden;
-    background: #08121E;
+    background: #060F1A;
     font-family: 'NotoSansArabic', sans-serif;
     color: #FFFFFF;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 36px 44px;
+    padding: 18px 20px 20px 20px;
   }}
 
-  /* Background Image Composite with Smooth Vignette */
+  /* Background Ambient Layer */
   .bg-layer {{
     position: absolute;
     top: 0;
     left: 0;
     width: 1080px;
-    height: 600px;
+    height: 550px;
     z-index: 0;
-    overflow: hidden;
   }}
   .bg-layer img {{
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 25%;
-    filter: brightness(0.92) contrast(1.05);
+    object-position: center 20%;
+    filter: brightness(0.85);
   }}
   .bg-overlay {{
     position: absolute;
@@ -178,14 +179,12 @@ def render_pro_weather_card(
     height: 1080px;
     z-index: 1;
     background: linear-gradient(180deg, 
-      rgba(8, 18, 30, 0.45) 0%, 
-      rgba(8, 18, 30, 0.25) 25%, 
-      rgba(8, 18, 30, 0.90) 50%, 
-      #08121E 65%, 
-      #040910 100%);
+      rgba(6, 15, 26, 0.40) 0%, 
+      rgba(6, 15, 26, 0.75) 30%, 
+      #060F1A 55%, 
+      #03080E 100%);
   }}
 
-  /* Content Wrapper */
   .content-layer {{
     position: relative;
     z-index: 2;
@@ -195,108 +194,97 @@ def render_pro_weather_card(
     height: 100%;
   }}
 
-  /* Top Navigation Bar */
+  /* Top Bar (Height ~80px) */
   .top-header {{
     display: flex;
     justify-content: space-between;
     align-items: center;
     direction: ltr;
-    height: 70px;
+    height: 80px;
   }}
-
-  /* Circular Brand Badge */
   .logo-circle {{
-    width: 90px;
-    height: 90px;
+    width: 82px;
+    height: 82px;
     border-radius: 50%;
     background: radial-gradient(circle, #D90429 0%, #700D22 100%);
-    border: 3.5px solid #FFFFFF;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+    border: 3px solid #FFFFFF;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.5);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    text-align: center;
   }}
   .logo-urdu {{
     font-family: 'JameelNooriNastaleeq', serif;
-    font-size: 26px;
+    font-size: 24px;
     color: #FFFFFF;
     line-height: 1.1;
-    margin-top: 4px;
+    margin-top: 2px;
   }}
   .logo-tag {{
     font-family: 'Inter', sans-serif;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 800;
     color: #FFE044;
-    letter-spacing: 1px;
   }}
 
-  /* Right Side Angled Badge Group */
   .header-badges {{
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: 8px;
+    gap: 6px;
     direction: rtl;
   }}
-
-  /* 3D Slanted Weather Badge */
   .slanted-title-badge {{
     background: linear-gradient(135deg, #E60026 0%, #9B0018 100%);
     border: 2px solid #FFE044;
-    border-radius: 12px;
-    padding: 8px 30px;
-    box-shadow: 0 6px 18px rgba(230, 0, 38, 0.45);
+    border-radius: 10px;
+    padding: 6px 26px;
+    box-shadow: 0 4px 14px rgba(230, 0, 38, 0.45);
     transform: skewX(-8deg);
   }}
   .slanted-title-text {{
     transform: skewX(8deg);
     font-family: 'JameelNooriNastaleeq', serif;
-    font-size: 42px;
+    font-size: 40px;
     color: #FFFFFF;
     line-height: 1.1;
-    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
   }}
-
-  /* Date Pill */
   .date-pill {{
     background: #FFFFFF;
     color: #0E1E2F;
-    border-radius: 10px;
-    padding: 6px 20px;
+    border-radius: 8px;
+    padding: 4px 18px;
     font-family: 'NotoSansArabic', sans-serif;
-    font-size: 26px;
+    font-size: 24px;
     font-weight: 700;
     display: flex;
     align-items: center;
-    gap: 10px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    gap: 8px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
   }}
 
-  /* Hero Weather Condition Display */
+  /* Hero Weather Condition (Height ~130px) */
   .condition-hero {{
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 22px;
-    margin-top: 20px;
-    margin-bottom: 8px;
+    gap: 20px;
+    margin: 6px 0;
     direction: rtl;
   }}
   .condition-text {{
     font-family: 'JameelNooriNastaleeq', serif;
-    font-size: 78px;
+    font-size: 88px;
     color: #FFFFFF;
-    text-shadow: 0 4px 14px rgba(0,0,0,0.8);
+    text-shadow: 0 3px 12px rgba(0,0,0,0.8);
     position: relative;
-    line-height: 1.4;
+    line-height: 1.35;
   }}
   .condition-text::after {{
     content: '';
     position: absolute;
-    bottom: -6px;
+    bottom: -4px;
     right: 5%;
     width: 90%;
     height: 5px;
@@ -304,157 +292,136 @@ def render_pro_weather_card(
     border-radius: 4px;
   }}
   .weather-icon-box {{
-    width: 100px;
-    height: 100px;
+    width: 120px;
+    height: 120px;
     flex-shrink: 0;
-    filter: drop-shadow(0 6px 16px rgba(0,0,0,0.5));
+    filter: drop-shadow(0 4px 14px rgba(0,0,0,0.6));
   }}
 
-  /* Dual Mega Temperature Display Cards */
+  /* Dual Mega Temperature Display Cards (Height ~410px!) */
   .temp-cards-row {{
     display: flex;
     justify-content: space-between;
-    gap: 24px;
+    gap: 16px;
     direction: rtl;
-    margin: 12px 0;
+    margin: 8px 0;
   }}
   .temp-card {{
     flex: 1;
-    background: linear-gradient(180deg, rgba(14, 30, 48, 0.95) 0%, rgba(8, 18, 30, 0.98) 100%);
+    background: linear-gradient(180deg, #0C1E30 0%, #06111D 100%);
     border-radius: 20px;
-    padding: 22px 24px;
+    padding: 14px 18px 12px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
-    position: relative;
-    overflow: hidden;
+    justify-content: space-between;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    height: 410px;
   }}
   .temp-card.max-card {{
-    border: 3px solid #FFE044;
-    box-shadow: 0 8px 24px rgba(255, 224, 68, 0.25);
+    border: 3.5px solid #FFE044;
+    box-shadow: 0 0 20px rgba(255, 224, 68, 0.25);
   }}
   .temp-card.min-card {{
-    border: 3px solid #38BDF8;
-    box-shadow: 0 8px 24px rgba(56, 189, 248, 0.25);
+    border: 3.5px solid #38BDF8;
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
   }}
 
   .temp-label {{
     font-family: 'JameelNooriNastaleeq', serif;
-    font-size: 38px;
+    font-size: 46px;
     color: #FFFFFF;
-    margin-bottom: 6px;
     line-height: 1.2;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.5);
   }}
   .temp-stat-group {{
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 14px;
+    gap: 12px;
     direction: ltr;
+    margin: 6px 0;
   }}
   .temp-number {{
     font-family: 'BarlowCondensed', sans-serif;
-    font-size: 116px;
+    font-size: 170px;
     font-weight: 800;
-    line-height: 0.95;
-    letter-spacing: -2px;
+    line-height: 0.82;
+    letter-spacing: -4px;
   }}
   .temp-card.max-card .temp-number {{
     color: #FFE044;
-    text-shadow: 0 2px 10px rgba(255, 224, 68, 0.4);
+    text-shadow: 0 4px 16px rgba(255, 224, 68, 0.4);
   }}
   .temp-card.min-card .temp-number {{
     color: #38BDF8;
-    text-shadow: 0 2px 10px rgba(56, 189, 248, 0.4);
+    text-shadow: 0 4px 16px rgba(56, 189, 248, 0.4);
   }}
   .temp-icon {{
-    width: 52px;
-    height: 72px;
+    width: 65px;
+    height: 105px;
   }}
 
-  /* Sub-metric Bar (Rain, Humidity, Wind) */
+  /* Sub-metric Bar (Rain, Humidity, Wind) (Height ~65px) */
   .sub-metrics-bar {{
-    background: rgba(14, 30, 48, 0.85);
-    border: 1.5px solid rgba(255, 255, 255, 0.2);
-    border-radius: 16px;
-    padding: 12px 28px;
+    background: rgba(12, 30, 48, 0.95);
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    border-radius: 14px;
+    padding: 10px 24px;
     display: flex;
     justify-content: space-around;
     align-items: center;
     direction: rtl;
-    margin: 8px 0;
+    margin: 6px 0;
   }}
   .sub-metric-item {{
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     font-family: 'NotoSansArabic', sans-serif;
-    font-size: 28px;
+    font-size: 30px;
     font-weight: 700;
     color: #FFFFFF;
   }}
   .sub-metric-val {{
     color: #FFE044;
     font-family: 'Inter', sans-serif;
-    font-size: 28px;
+    font-size: 30px;
+    font-weight: 800;
   }}
 
-  /* Bottom Advisory / Warning Ribbon */
+  /* Bottom Warning Ribbon (Height ~130px!) */
   .warning-ribbon {{
     background: linear-gradient(90deg, #FFE044 0%, #FBBF24 100%);
-    border-radius: 14px;
-    padding: 16px 24px;
+    border-radius: 16px;
+    padding: 14px 22px;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 16px;
+    gap: 18px;
     direction: rtl;
-    box-shadow: 0 6px 18px rgba(251, 191, 36, 0.35);
+    box-shadow: 0 6px 20px rgba(251, 191, 36, 0.4);
+    margin-top: 6px;
   }}
   .warning-icon {{
-    width: 44px;
-    height: 44px;
+    width: 52px;
+    height: 52px;
     flex-shrink: 0;
   }}
   .warning-text {{
     font-family: 'JameelNooriNastaleeq', serif;
-    font-size: 38px;
-    color: #111E2E;
+    font-size: 50px;
+    color: #0E1726;
     font-weight: bold;
-    line-height: 1.3;
+    line-height: 1.25;
     text-align: center;
-  }}
-
-  /* Footer Authority Bar */
-  .footer-row {{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    direction: ltr;
-    padding: 4px 8px;
-    border-top: 1px solid rgba(255, 255, 255, 0.15);
-  }}
-  .footer-source {{
-    font-family: 'Inter', sans-serif;
-    font-size: 20px;
-    color: #9BB0C1;
-    font-weight: 600;
-  }}
-  .footer-brand {{
-    font-family: 'JameelNooriNastaleeq', serif;
-    font-size: 32px;
-    color: #FFE044;
-    direction: rtl;
   }}
 </style>
 </head>
 <body>
-  <!-- Background Image with Overlay -->
   <div class="bg-layer"><img src="{bg_b64}" alt="Background"></div>
   <div class="bg-overlay"></div>
 
-  <!-- Content Layer -->
   <div class="content-layer">
     <!-- Top Header -->
     <div class="top-header">
@@ -476,16 +443,15 @@ def render_pro_weather_card(
     <!-- Hero Weather Condition Banner -->
     <div class="condition-hero">
       <div class="weather-icon-box">
-        <!-- SVG Sun and Cloud Weather Icon -->
-        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="65" cy="38" r="22" fill="#FBBF24" filter="drop-shadow(0 0 12px #FBBF24)"/>
-          <path d="M25 68 C20 68 15 63 15 57 C15 52 19 47 24 47 C25 36 34 28 45 28 C55 28 63 34 66 43 C70 43 74 46 76 50 C80 50 84 54 84 59 C84 64 80 68 75 68 Z" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="2"/>
+        <svg viewBox="0 0 100 100" fill="none">
+          <circle cx="65" cy="38" r="24" fill="#FBBF24" filter="drop-shadow(0 0 14px #FBBF24)"/>
+          <path d="M25 68 C20 68 15 63 15 57 C15 52 19 47 24 47 C25 36 34 28 45 28 C55 28 63 34 66 43 C70 43 74 46 76 50 C80 50 84 54 84 59 C84 64 80 68 75 68 Z" fill="#F1F5F9" stroke="#94A3B8" stroke-width="2.5"/>
         </svg>
       </div>
       <div class="condition-text">{weather_condition}</div>
     </div>
 
-    <!-- Dual Mega Temperature Cards -->
+    <!-- Dual Mega Temperature Cards (Height ~410px) -->
     <div class="temp-cards-row">
       <!-- Max Temp -->
       <div class="temp-card max-card">
@@ -541,12 +507,6 @@ def render_pro_weather_card(
       </svg>
       <div class="warning-text">{warning_text}</div>
     </div>
-
-    <!-- Branded Footer -->
-    <div class="footer-row">
-      <div class="footer-source">Hamara Gujranwala • Pakistan Meteorological Dept Verified</div>
-      <div class="footer-brand">ہماری گوجرانوالہ • باوثوق اور بروقت معلومات</div>
-    </div>
   </div>
 </body>
 </html>"""
@@ -554,7 +514,7 @@ def render_pro_weather_card(
 
 
 # ==============================================================================
-# 2. PROFESSIONAL AQI & SMOG EMERGENCY CARD (Matching media_1795931081034_68e8c6c7.jpg)
+# 2. ULTRA-TIGHT PRO AQI CARD (Zero Blank Space, 175px AQI Number)
 # ==============================================================================
 def render_pro_aqi_card(
     date_ur="29 نومبر 2026ء",
@@ -574,19 +534,18 @@ def render_pro_aqi_card(
     bg_b64 = get_base64_image(bg_path)
 
     default_advisories = [
-        ("غير ضروری طور پر گھروں سے باہر نکلنے سے گریز کریں", "house"),
-        ("باہر نکلتے وقت N95 ماسک لازمی استعمال کریں", "mask"),
-        ("بچوں، بزرگوں اور سانس کے مریضوں کا خاص خیال رکھیں", "family"),
-        ("کھلی فضا میں ورزش اور چہل قدمی سے گریز کریں", "run")
+        ("غير ضروری طور پر گھروں سے باہر نہ نکلیں", "house"),
+        ("باہر نکلتے وقت N95 ماسک استعمال کریں", "mask"),
+        ("بچوں، بزرگوں اور مریضوں کا خاص خیال رکھیں", "family"),
+        ("کھلی فضا میں ورزش سے مکمل گریز کریں", "run")
     ]
     advisories_list = advisories or default_advisories
 
-    # SVG icon map for advisories
     svg_icons = {
-        "house": '<svg viewBox="0 0 48 48" fill="none"><path d="M24 6 L42 22 H36 V40 H12 V22 H6 Z" fill="#FFFFFF"/><rect x="20" y="26" width="8" height="14" fill="#700D22"/></svg>',
-        "mask": '<svg viewBox="0 0 48 48" fill="none"><rect x="8" y="14" width="32" height="20" rx="8" fill="#FFFFFF"/><circle cx="16" cy="24" r="3" fill="#700D22"/><circle cx="32" cy="24" r="3" fill="#700D22"/><path d="M4 18 C4 18 8 20 8 24 C8 28 4 30 4 30" stroke="#FFFFFF" stroke-width="2.5"/><path d="M44 18 C44 18 40 20 40 24 C40 28 44 30 44 30" stroke="#FFFFFF" stroke-width="2.5"/></svg>',
-        "family": '<svg viewBox="0 0 48 48" fill="none"><circle cx="16" cy="12" r="5" fill="#FFFFFF"/><path d="M10 20 C10 18 12 17 16 17 C20 17 22 18 22 20 V38 H10 Z" fill="#FFFFFF"/><circle cx="32" cy="14" r="4.5" fill="#FFFFFF"/><path d="M26 21 C26 19 28 18 32 18 C36 18 38 19 38 21 V38 H26 Z" fill="#FFFFFF"/><circle cx="24" cy="26" r="3.5" fill="#FFFFFF"/><path d="M20 32 C20 30 21 29 24 29 C27 29 28 30 28 32 V40 H20 Z" fill="#FFFFFF"/></svg>',
-        "run": '<svg viewBox="0 0 48 48" fill="none"><circle cx="28" cy="10" r="4" fill="#FFFFFF"/><path d="M22 18 L28 16 L34 22 L31 28 L26 22 L22 34 L18 40" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/><circle cx="24" cy="24" r="18" stroke="#D90429" stroke-width="3.5"/><line x1="12" y1="12" x2="36" y2="36" stroke="#D90429" stroke-width="3.5"/></svg>'
+        "house": '<svg viewBox="0 0 48 48" fill="none"><path d="M24 4 L44 22 H37 V42 H11 V22 H4 Z" fill="#FFFFFF"/><rect x="19" y="26" width="10" height="16" fill="#700D22"/></svg>',
+        "mask": '<svg viewBox="0 0 48 48" fill="none"><rect x="6" y="12" width="36" height="24" rx="8" fill="#FFFFFF"/><circle cx="16" cy="24" r="3.5" fill="#700D22"/><circle cx="32" cy="24" r="3.5" fill="#700D22"/><path d="M4 18 C4 18 8 20 8 24 C8 28 4 30 4 30" stroke="#FFFFFF" stroke-width="2.5"/><path d="M44 18 C44 18 40 20 40 24 C40 28 44 30 44 30" stroke="#FFFFFF" stroke-width="2.5"/></svg>',
+        "family": '<svg viewBox="0 0 48 48" fill="none"><circle cx="16" cy="11" r="5" fill="#FFFFFF"/><path d="M9 19 C9 17 12 16 16 16 C20 16 23 17 23 19 V39 H9 Z" fill="#FFFFFF"/><circle cx="32" cy="13" r="4.5" fill="#FFFFFF"/><path d="M25 21 C25 19 28 18 32 18 C36 18 39 19 39 21 V39 H25 Z" fill="#FFFFFF"/><circle cx="24" cy="26" r="3.5" fill="#FFFFFF"/><path d="M19 32 C19 30 21 29 24 29 C27 29 29 30 29 32 V41 H19 Z" fill="#FFFFFF"/></svg>',
+        "run": '<svg viewBox="0 0 48 48" fill="none"><circle cx="28" cy="10" r="4.5" fill="#FFFFFF"/><path d="M22 18 L28 16 L34 22 L31 28 L26 22 L22 34 L18 40" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/><circle cx="24" cy="24" r="19" stroke="#E60026" stroke-width="3.5"/><line x1="10" y1="10" x2="38" y2="38" stroke="#E60026" stroke-width="3.5"/></svg>'
     }
 
     advisories_html = "".join([
@@ -611,22 +570,21 @@ def render_pro_aqi_card(
     height: 1080px;
     position: relative;
     overflow: hidden;
-    background: #0B0406;
+    background: #0B0305;
     font-family: 'NotoSansArabic', sans-serif;
     color: #FFFFFF;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 34px 44px;
+    padding: 16px 20px 20px 20px;
   }}
 
-  /* Background Image Composite */
   .bg-layer {{
     position: absolute;
     top: 0;
     left: 0;
     width: 1080px;
-    height: 520px;
+    height: 500px;
     z-index: 0;
   }}
   .bg-layer img {{
@@ -634,7 +592,7 @@ def render_pro_aqi_card(
     height: 100%;
     object-fit: cover;
     object-position: center 20%;
-    filter: brightness(0.75) contrast(1.15) blur(1px);
+    filter: brightness(0.7) blur(1px);
   }}
   .bg-overlay {{
     position: absolute;
@@ -644,14 +602,12 @@ def render_pro_aqi_card(
     height: 1080px;
     z-index: 1;
     background: linear-gradient(180deg, 
-      rgba(15, 4, 7, 0.45) 0%, 
-      rgba(15, 4, 7, 0.75) 30%, 
-      rgba(11, 4, 6, 0.96) 52%, 
-      #0B0406 70%, 
+      rgba(15, 3, 6, 0.45) 0%, 
+      rgba(15, 3, 6, 0.85) 30%, 
+      #0B0305 55%, 
       #050102 100%);
   }}
 
-  /* Content Layer */
   .content-layer {{
     position: relative;
     z-index: 2;
@@ -661,20 +617,21 @@ def render_pro_aqi_card(
     height: 100%;
   }}
 
-  /* Top Navigation */
+  /* Top Bar (Height ~75px) */
   .top-header {{
     display: flex;
     justify-content: space-between;
     align-items: center;
     direction: ltr;
+    height: 75px;
   }}
   .logo-circle {{
-    width: 90px;
-    height: 90px;
+    width: 78px;
+    height: 78px;
     border-radius: 50%;
     background: radial-gradient(circle, #D90429 0%, #700D22 100%);
-    border: 3.5px solid #FFFFFF;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.6);
+    border: 3px solid #FFFFFF;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.6);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -682,93 +639,83 @@ def render_pro_aqi_card(
   }}
   .logo-urdu {{
     font-family: 'JameelNooriNastaleeq', serif;
-    font-size: 26px;
+    font-size: 22px;
     color: #FFFFFF;
     line-height: 1.1;
-    margin-top: 4px;
   }}
   .logo-tag {{
     font-family: 'Inter', sans-serif;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 800;
     color: #FFE044;
   }}
 
-  /* Top Right Slanted Category */
-  .top-badge-group {{
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 8px;
-    direction: rtl;
-  }}
   .slanted-red-badge {{
     background: linear-gradient(135deg, #D90429 0%, #700D22 100%);
     border: 2px solid #FFE044;
     border-radius: 10px;
-    padding: 6px 28px;
+    padding: 6px 30px;
     transform: skewX(-10deg);
     box-shadow: 0 4px 14px rgba(217, 4, 41, 0.5);
   }}
   .slanted-red-text {{
     transform: skewX(10deg);
     font-family: 'JameelNooriNastaleeq', serif;
-    font-size: 38px;
+    font-size: 42px;
     color: #FFFFFF;
     line-height: 1.1;
   }}
 
-  /* Slanted White Headline Banner */
+  /* Slanted White Headline Banner (Height ~90px) */
   .headline-ribbon {{
     background: #FFFFFF;
     border-radius: 14px;
-    padding: 10px 32px;
-    margin-top: 10px;
+    padding: 8px 24px;
+    margin: 6px 0;
     text-align: center;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.6);
-    transform: skewX(-4deg);
-    border: 2px solid #FFE044;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+    transform: skewX(-3deg);
+    border: 2.5px solid #FFE044;
   }}
   .headline-ribbon-text {{
-    transform: skewX(4deg);
+    transform: skewX(3deg);
     font-family: 'JameelNooriNastaleeq', serif;
-    font-size: 64px;
-    color: #111E2E;
-    line-height: 1.35;
-    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    font-size: 70px;
+    color: #0E1726;
+    line-height: 1.3;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.15);
   }}
 
-  /* Date & Time Bar */
+  /* Date & Time Bar (Height ~46px) */
   .datetime-bar {{
-    background: rgba(23, 7, 10, 0.85);
-    border: 1.5px solid rgba(255, 255, 255, 0.25);
-    border-radius: 10px;
-    padding: 6px 22px;
-    margin: 10px auto;
+    background: rgba(22, 6, 9, 0.9);
+    border: 1.5px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    padding: 4px 20px;
+    margin: 4px auto;
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 16px;
     direction: rtl;
     font-family: 'NotoSansArabic', sans-serif;
     font-size: 26px;
     font-weight: 700;
     color: #FFFFFF;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
   }}
 
-  /* MEGA AQI MASTER CARD */
+  /* MEGA AQI MASTER CARD (Height ~260px) */
   .aqi-master-card {{
     background: linear-gradient(180deg, #7A0A1C 0%, #4D030F 100%);
     border: 3.5px solid #FFE044;
-    border-radius: 22px;
-    padding: 22px 30px;
-    margin: 8px 0;
+    border-radius: 20px;
+    padding: 10px 24px;
+    margin: 6px 0;
     box-shadow: 0 8px 30px rgba(217, 4, 41, 0.45);
     display: flex;
     align-items: center;
     justify-content: space-between;
     direction: ltr;
-    position: relative;
+    height: 255px;
   }}
   .aqi-label-box {{
     display: flex;
@@ -777,203 +724,173 @@ def render_pro_aqi_card(
   }}
   .aqi-title {{
     font-family: 'BarlowCondensed', sans-serif;
-    font-size: 72px;
+    font-size: 78px;
     font-weight: 800;
     color: #FFFFFF;
-    line-height: 0.9;
+    line-height: 0.85;
   }}
   .aqi-subtitle {{
     font-family: 'Inter', sans-serif;
-    font-size: 20px;
+    font-size: 22px;
     color: #FFE044;
     font-weight: 700;
-    letter-spacing: 1px;
   }}
 
   .aqi-divider {{
     width: 3px;
-    height: 90px;
-    background: rgba(255, 255, 255, 0.3);
+    height: 110px;
+    background: rgba(255, 255, 255, 0.35);
   }}
 
   .aqi-huge-number {{
     font-family: 'BarlowCondensed', sans-serif;
-    font-size: 145px;
+    font-size: 175px;
     font-weight: 800;
     color: #FFE044;
-    line-height: 0.85;
-    letter-spacing: -3px;
-    text-shadow: 0 4px 16px rgba(255, 224, 68, 0.4);
+    line-height: 0.80;
+    letter-spacing: -4px;
+    text-shadow: 0 4px 18px rgba(255, 224, 68, 0.45);
   }}
 
   .aqi-status-box {{
     background: #D90429;
     border: 2px solid #FFFFFF;
-    border-radius: 16px;
-    padding: 8px 22px;
+    border-radius: 14px;
+    padding: 6px 20px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
   }}
   .aqi-status-ur {{
     font-family: 'JameelNooriNastaleeq', serif;
-    font-size: 40px;
+    font-size: 44px;
     color: #FFFFFF;
     line-height: 1.1;
     white-space: nowrap;
   }}
   .aqi-status-en {{
     font-family: 'Inter', sans-serif;
-    font-size: 20px;
+    font-size: 22px;
     font-weight: 800;
     color: #FFE044;
     text-transform: uppercase;
-    letter-spacing: 1px;
   }}
 
   .gasmask-icon {{
-    width: 78px;
-    height: 78px;
-    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.4));
+    width: 90px;
+    height: 90px;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.5));
   }}
 
-  /* PM2.5 Sub-Pill */
+  /* PM2.5 Sub-Pill (Height ~44px) */
   .pm25-pill {{
     background: #FFFFFF;
-    color: #0E1E2F;
+    color: #0E1726;
     border-radius: 8px;
     padding: 4px 28px;
-    margin: 4px auto 10px;
+    margin: 2px auto 6px;
     font-family: 'Inter', sans-serif;
-    font-size: 26px;
+    font-size: 28px;
     font-weight: 800;
-    letter-spacing: 0.5px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
   }}
 
-  /* 3-Weather Stats Bar */
+  /* 3 Weather Stats Row (Height ~80px) */
   .weather-stats-row {{
     display: flex;
     justify-content: space-between;
-    gap: 16px;
+    gap: 14px;
     direction: rtl;
-    margin-bottom: 12px;
+    margin: 6px 0;
   }}
   .weather-stat-card {{
     flex: 1;
     background: #FFFFFF;
-    border-radius: 14px;
-    padding: 10px 14px;
+    border-radius: 12px;
+    padding: 8px 12px;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
-    color: #111E2E;
+    color: #0E1726;
     box-shadow: 0 4px 12px rgba(0,0,0,0.3);
   }}
   .stat-label-ur {{
     font-family: 'JameelNooriNastaleeq', serif;
-    font-size: 28px;
+    font-size: 32px;
     color: #334155;
     line-height: 1;
   }}
   .stat-number-val {{
     font-family: 'BarlowCondensed', sans-serif;
-    font-size: 38px;
+    font-size: 42px;
     font-weight: 800;
     color: #0F172A;
   }}
 
-  /* Citizens Advisory Header Ribbon */
+  /* Citizens Advisory Header (Height ~50px) */
   .advisory-header-ribbon {{
     background: linear-gradient(90deg, #FFE044 0%, #FBBF24 100%);
     border-radius: 10px;
-    padding: 8px 24px;
+    padding: 6px 20px;
     text-align: center;
-    margin-bottom: 10px;
-    box-shadow: 0 4px 12px rgba(251, 191, 36, 0.3);
+    margin: 6px 0;
   }}
   .advisory-title-text {{
     font-family: 'JameelNooriNastaleeq', serif;
-    font-size: 38px;
-    color: #111E2E;
+    font-size: 42px;
+    color: #0E1726;
     font-weight: bold;
-    line-height: 1.1;
+    line-height: 1.15;
   }}
 
-  /* 4-Column Advisory Grid */
+  /* 4-Column Advisory Grid (Height ~210px) */
   .advisory-grid {{
-    background: linear-gradient(180deg, #4A040F 0%, #290208 100%);
-    border: 2px solid rgba(255, 224, 68, 0.4);
-    border-radius: 18px;
-    padding: 14px 18px;
+    background: linear-gradient(180deg, #4A040F 0%, #250207 100%);
+    border: 2px solid rgba(255, 224, 68, 0.45);
+    border-radius: 16px;
+    padding: 12px 14px;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
+    gap: 10px;
     direction: rtl;
     box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+    margin-top: 4px;
   }}
   .adv-card {{
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    padding: 6px 4px;
+    padding: 4px 2px;
   }}
   .adv-icon-box {{
-    width: 50px;
-    height: 50px;
+    width: 52px;
+    height: 52px;
     margin-bottom: 6px;
   }}
   .adv-text {{
     font-family: 'NotoSansArabic', sans-serif;
-    font-size: 19px;
+    font-size: 22px;
     font-weight: 700;
-    color: #F8FAFC;
+    color: #FFFFFF;
     line-height: 1.35;
-  }}
-
-  /* Branded Footer */
-  .footer-row {{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    direction: ltr;
-    padding: 6px 10px 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.15);
-  }}
-  .footer-source {{
-    font-family: 'Inter', sans-serif;
-    font-size: 19px;
-    color: #94A3B8;
-    font-weight: 600;
-  }}
-  .footer-brand {{
-    font-family: 'JameelNooriNastaleeq', serif;
-    font-size: 30px;
-    color: #FFE044;
-    direction: rtl;
   }}
 </style>
 </head>
 <body>
-  <!-- Background with Smog Overlay -->
   <div class="bg-layer"><img src="{bg_b64}" alt="Smog Visual"></div>
   <div class="bg-overlay"></div>
 
-  <!-- Content Layer -->
   <div class="content-layer">
-    <!-- Top Header -->
+    <!-- Top Bar -->
     <div class="top-header">
       <div class="logo-circle">
         <div class="logo-urdu">گوجرانوالہ</div>
         <div class="logo-tag">HG</div>
       </div>
-      <div class="top-badge-group">
-        <div class="slanted-red-badge">
-          <div class="slanted-red-text">گوجرانوالہ</div>
-        </div>
+      <div class="slanted-red-badge">
+        <div class="slanted-red-text">گوجرانوالہ</div>
       </div>
     </div>
 
@@ -1001,7 +918,6 @@ def render_pro_aqi_card(
         <div class="aqi-status-ur">{status_ur}</div>
         <div class="aqi-status-en">{status_en}</div>
       </div>
-      <!-- SVG Gasmask Icon -->
       <svg class="gasmask-icon" viewBox="0 0 100 100" fill="none">
         <circle cx="50" cy="50" r="46" fill="#FFFFFF"/>
         <path d="M50 18 C32 18 22 28 22 46 C22 64 36 78 50 82 C64 78 78 64 78 46 C78 28 68 18 50 18 Z" fill="#700D22"/>
@@ -1043,21 +959,14 @@ def render_pro_aqi_card(
     <div class="advisory-grid">
       {advisories_html}
     </div>
-
-    <!-- Branded Footer -->
-    <div class="footer-row">
-      <div class="footer-source">EPD Punjab & AirVisual Verified • Station: Gujranwala City</div>
-      <div class="footer-brand">ہماری گوجرانوالہ • عوامی صحت اولین ترجیح</div>
-    </div>
   </div>
 </body>
 </html>"""
     return render_html_to_png(html, output_png)
 
 
-
 # ==============================================================================
-# 3. PROFESSIONAL BREAKING CIVIC NEWS / CRACKDOWN CARD
+# 3. ULTRA-TIGHT PRO BREAKING CIVIC NEWS / CRACKDOWN CARD
 # ==============================================================================
 def render_pro_news_card(
     headline_l1="گوجرانوالہ میں ملاوٹ مافیا کے خلاف گرینڈ آپریشن",
@@ -1107,16 +1016,15 @@ def render_pro_news_card(
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 34px 44px;
+    padding: 16px 20px 18px 20px;
   }}
 
-  /* Background Ambient Vignette */
   .bg-layer {{
     position: absolute;
     top: 0;
     left: 0;
     width: 1080px;
-    height: 500px;
+    height: 480px;
     z-index: 0;
   }}
   .bg-layer img {{
@@ -1124,7 +1032,7 @@ def render_pro_news_card(
     height: 100%;
     object-fit: cover;
     object-position: center 20%;
-    filter: brightness(0.65) blur(1.5px);
+    filter: brightness(0.65) blur(1px);
   }}
   .bg-overlay {{
     position: absolute;
@@ -1134,13 +1042,12 @@ def render_pro_news_card(
     height: 1080px;
     z-index: 1;
     background: linear-gradient(180deg, 
-      rgba(8, 20, 34, 0.5) 0%, 
-      rgba(8, 20, 34, 0.85) 35%, 
-      #081422 60%, 
+      rgba(8, 20, 34, 0.45) 0%, 
+      rgba(8, 20, 34, 0.85) 30%, 
+      #081422 55%, 
       #040B13 100%);
   }}
 
-  /* Content Wrapper */
   .content-layer {{
     position: relative;
     z-index: 2;
@@ -1150,21 +1057,21 @@ def render_pro_news_card(
     height: 100%;
   }}
 
-  /* Top Navigation */
+  /* Top Bar (Height ~65px) */
   .top-header {{
     display: flex;
     justify-content: space-between;
     align-items: center;
     direction: ltr;
-    height: 60px;
+    height: 65px;
   }}
   .logo-circle {{
-    width: 84px;
-    height: 84px;
+    width: 78px;
+    height: 78px;
     border-radius: 50%;
     background: radial-gradient(circle, #D90429 0%, #700D22 100%);
-    border: 3.5px solid #FFFFFF;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+    border: 3px solid #FFFFFF;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.5);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1172,10 +1079,9 @@ def render_pro_news_card(
   }}
   .logo-urdu {{
     font-family: 'JameelNooriNastaleeq', serif;
-    font-size: 24px;
+    font-size: 22px;
     color: #FFFFFF;
     line-height: 1.1;
-    margin-top: 4px;
   }}
   .logo-tag {{
     font-family: 'Inter', sans-serif;
@@ -1184,56 +1090,55 @@ def render_pro_news_card(
     color: #FFE044;
   }}
 
-  /* Slanted Red Action Badge */
   .slanted-action-badge {{
     background: linear-gradient(135deg, #D90429 0%, #80071A 100%);
     border: 2px solid #FFE044;
-    border-radius: 12px;
-    padding: 6px 26px;
+    border-radius: 10px;
+    padding: 6px 28px;
     transform: skewX(-8deg);
-    box-shadow: 0 4px 16px rgba(217, 4, 41, 0.45);
+    box-shadow: 0 4px 14px rgba(217, 4, 41, 0.45);
   }}
   .slanted-action-text {{
     transform: skewX(8deg);
     font-family: 'JameelNooriNastaleeq', serif;
-    font-size: 38px;
+    font-size: 40px;
     color: #FFFFFF;
     line-height: 1.1;
   }}
 
-  /* Big Shocking Headline Card */
+  /* Big Shocking Headline Card (Height ~240px) */
   .headline-card {{
     background: linear-gradient(180deg, #700D22 0%, #4D0917 100%);
-    border: 3px solid #FFE044;
+    border: 3.5px solid #FFE044;
     border-radius: 18px;
-    padding: 24px 28px 16px;
+    padding: 16px 22px 10px;
     text-align: center;
     box-shadow: 0 8px 26px rgba(0,0,0,0.5);
-    margin: 8px 0;
+    margin: 6px 0;
   }}
   .hl-row1 {{
     font-family: 'JameelNooriNastaleeq', serif;
-    font-size: 68px;
+    font-size: 74px;
     color: #FFE044;
-    line-height: 1.45;
+    line-height: 1.4;
     text-shadow: 0 2px 8px rgba(0,0,0,0.6);
   }}
   .hl-row2 {{
     font-family: 'JameelNooriNastaleeq', serif;
-    font-size: 56px;
+    font-size: 60px;
     color: #FFFFFF;
-    line-height: 1.45;
+    line-height: 1.4;
     text-shadow: 0 2px 8px rgba(0,0,0,0.6);
   }}
 
-  /* Focal Photo Strip */
+  /* Focal Photo Strip (Height ~250px) */
   .photo-strip {{
-    width: 992px;
-    height: 220px;
+    width: 1040px;
+    height: 250px;
     border-radius: 16px;
     overflow: hidden;
     position: relative;
-    border: 2.5px solid rgba(255, 224, 68, 0.7);
+    border: 2.5px solid rgba(255, 224, 68, 0.8);
     box-shadow: 0 6px 20px rgba(0,0,0,0.5);
     margin: 6px 0;
   }}
@@ -1245,27 +1150,27 @@ def render_pro_news_card(
   }}
   .photo-tag {{
     position: absolute;
-    bottom: 12px;
-    right: 14px;
-    background: rgba(11, 28, 45, 0.92);
-    border: 1px solid #FFE044;
+    bottom: 10px;
+    right: 12px;
+    background: rgba(8, 20, 34, 0.94);
+    border: 1.5px solid #FFE044;
     color: #FFE044;
-    font-size: 22px;
+    font-size: 24px;
     font-weight: 700;
-    padding: 4px 16px;
+    padding: 4px 18px;
     border-radius: 6px;
     direction: rtl;
   }}
 
-  /* High-Readability 3-Bullet Points Box */
+  /* High-Readability 3-Bullet Points Box (Height ~370px) */
   .points-card {{
     background: #F8FAFC;
     border-radius: 18px;
-    padding: 22px 28px;
+    padding: 16px 22px;
     display: flex;
     flex-direction: column;
     justify-content: space-around;
-    min-height: 270px;
+    height: 360px;
     box-shadow: 0 8px 24px rgba(0,0,0,0.4);
     margin: 6px 0;
   }}
@@ -1277,15 +1182,15 @@ def render_pro_news_card(
     text-align: right;
   }}
   .point-bullet {{
-    width: 32px;
-    height: 32px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
     background: #D90429;
     color: #FFFFFF;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 18px;
+    font-size: 22px;
     font-weight: 900;
     flex-shrink: 0;
     margin-top: 4px;
@@ -1293,7 +1198,7 @@ def render_pro_news_card(
   }}
   .point-content {{
     font-family: 'NotoSansArabic', sans-serif;
-    font-size: 30px;
+    font-size: 34px;
     font-weight: 700;
     color: #0F172A;
     line-height: 1.35;
@@ -1307,7 +1212,7 @@ def render_pro_news_card(
     justify-content: space-between;
     align-items: center;
     direction: ltr;
-    padding: 4px 8px;
+    padding: 4px 6px 0;
     border-top: 1px solid rgba(255, 255, 255, 0.18);
   }}
   .footer-source {{
