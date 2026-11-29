@@ -231,17 +231,17 @@ def generate_templated_news_card(
   }}
   .hl-row1 {{
     font-family: 'JameelNooriNastaleeq', serif;
-    font-size: 70px;
+    font-size: 68px;
     color: #FFE044;
-    line-height: 1.5;
-    white-space: nowrap;
+    line-height: 1.45;
+    text-align: center;
   }}
   .hl-row2 {{
     font-family: 'JameelNooriNastaleeq', serif;
-    font-size: 60px;
+    font-size: 56px;
     color: #FFFFFF;
-    line-height: 1.5;
-    white-space: nowrap;
+    line-height: 1.45;
+    text-align: center;
   }}
 
   /* Compact Photo Strip (220px) */
@@ -272,42 +272,46 @@ def generate_templated_news_card(
     direction: rtl;
   }}
 
-  /* High Readability 3-Bullet Points Box (290px) */
+  /* High Readability 3-Bullet Points Box */
   .points-card {{
     background: #F7F7F2;
     border-radius: 16px;
-    padding: 24px 32px;
+    padding: 20px 28px;
     display: flex;
     flex-direction: column;
-    justify-content: space-evenly;
+    justify-content: space-around;
+    min-height: 280px;
     box-shadow: 0 6px 20px rgba(0,0,0,0.3);
   }}
   .point-item {{
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 16px;
     direction: rtl;
     text-align: right;
   }}
   .bullet-badge {{
-    width: 34px;
-    height: 34px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
     background: #D90429;
     color: #FFFFFF;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 20px;
+    font-size: 18px;
     font-weight: 900;
     flex-shrink: 0;
+    margin-top: 4px;
   }}
   .point-content {{
     font-family: 'NotoSansArabic', sans-serif;
-    font-size: 34px;
+    font-size: 32px;
     font-weight: 700;
     color: #111E2E;
-    white-space: nowrap;
+    line-height: 1.35;
+    word-break: break-word;
+    overflow-wrap: break-word;
   }}
 
   /* Footer Authority Bar */
