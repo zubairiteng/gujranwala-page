@@ -78,14 +78,15 @@ def render_poster(html_content, output_png, width=1080, height=1350):
     ]
     subprocess.run(cmd, check=True)
 
-    # 360px mobile preview
+    # 360px mobile preview maintaining aspect ratio
     preview_png = output_png.replace(".png", "_preview_360.png")
     with Image.open(output_png) as img:
-        img_preview = img.resize((360, 450), Image.Resampling.LANCZOS)
+        preview_h = int(round(360.0 * height / width))
+        img_preview = img.resize((360, preview_h), Image.Resampling.LANCZOS)
         img_preview.save(preview_png, "PNG")
 
-    print(f"✅ Master 1080x1350: {output_png}")
-    print(f"📱 Mobile Preview:   {preview_png}")
+    print(f"✅ Master {width}x{height}: {output_png}")
+    print(f"📱 Mobile Preview ({360}x{preview_h}): {preview_png}")
     return output_png, preview_png
 
 
@@ -97,6 +98,16 @@ FONTS_CSS = f"""
   @font-face {{
     font-family: 'AlQalamTajNastaleeq';
     src: url('file:///{FONTS_DIR}/AlQalamTajNastaleeq-Regular.ttf') format('truetype');
+  }}
+  @font-face {{
+    font-family: 'NotoNastaliqBold';
+    src: url('file:///{FONTS_DIR}/NotoNastaliqUrdu-Bold.ttf') format('truetype');
+    font-weight: 700;
+  }}
+  @font-face {{
+    font-family: 'JameelNooriNastaleeq';
+    src: url('file:///{FONTS_DIR}/JameelNooriNastaleeq-Regular.ttf') format('truetype');
+    font-weight: normal;
   }}
   @font-face {{
     font-family: 'Inter';
@@ -615,6 +626,168 @@ def render_art_post_2_traffic(output_png="renders_art/post_2_traffic_fog.png"):
 </body>
 </html>"""
     return render_poster(html, output_png)
+
+
+# ==============================================================================
+# MUHAMMAD INAM BUTT — SQUARE 1080x1080 URDU SPORTS EDITORIAL
+# Fonts: Noto Nastaliq Urdu Bold (Headline/Name) & Jameel Noori Nastaleeq (Achievements)
+# ==============================================================================
+def render_inam_butt_editorial(output_png="renders_art/inam_butt_editorial_1080.png"):
+    photo_path = os.path.abspath("assets/photos/inam_butt_strip.jpg").replace("\\", "/")
+
+    html = f"""<!DOCTYPE html>
+<html lang="ur" dir="rtl" style="margin:0;padding:0;width:1080px;height:1080px;overflow:hidden;">
+<head>
+<meta charset="utf-8">
+<style>
+  {FONTS_CSS}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  html, body {{
+    width: 1080px;
+    height: 1080px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+    background: #08101E;
+    color: #FAF6EE;
+  }}
+
+  .canvas {{
+    width: 1080px;
+    height: 1080px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }}
+
+  /* Top Section: Deep Navy Background */
+  .top-section {{
+    width: 1080px;
+    padding: 22px 32px 10px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+  }}
+
+  .page-name {{
+    font-family: 'NotoNastaliqBold', serif;
+    font-size: 30px;
+    color: #FAF6EE;
+    line-height: 1.4;
+    text-align: center;
+  }}
+
+  .gold-divider {{
+    width: 1016px;
+    height: 1.5px;
+    background: #C5A059;
+    margin: 8px auto 18px auto;
+  }}
+
+  .headline {{
+    font-family: 'NotoNastaliqBold', serif;
+    font-size: 82px;
+    color: #FAF6EE;
+    line-height: 1.35;
+    text-align: center;
+    text-shadow: 0 4px 16px rgba(0,0,0,0.6);
+  }}
+
+  .athlete-name {{
+    font-family: 'NotoNastaliqBold', serif;
+    font-size: 98px;
+    color: #FAF6EE;
+    line-height: 1.35;
+    text-align: center;
+    text-shadow: 0 4px 18px rgba(0,0,0,0.7);
+    margin-top: -6px;
+    margin-bottom: 6px;
+  }}
+
+  /* Middle Photo Strip: Short, Focused Athletic Photo (Height ~132px) */
+  .photo-strip-wrap {{
+    width: 1080px;
+    height: 132px;
+    overflow: hidden;
+    position: relative;
+    border-top: 1.5px solid #C5A059;
+    border-bottom: 1.5px solid #C5A059;
+    flex-shrink: 0;
+  }}
+
+  .photo-strip {{
+    width: 1080px;
+    height: 132px;
+    object-fit: cover;
+    object-position: center 25%;
+    filter: brightness(0.85) contrast(1.15);
+  }}
+
+  /* Bottom Achievement Section: 28px margin at sides, height follows content */
+  .bottom-section {{
+    width: 1080px;
+    padding: 16px 28px 24px 28px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-grow: 1;
+  }}
+
+  .achievement-panel {{
+    width: 1024px;
+    background: #FAF6EE;
+    border-radius: 14px;
+    padding: 18px 30px 22px 30px;
+    box-shadow: 0 10px 32px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }}
+
+  .achievement-line {{
+    font-family: 'JameelNooriNastaleeq', serif;
+    font-size: 102px;
+    color: #08101E;
+    line-height: 1.5;
+    text-align: right;
+    direction: rtl;
+    white-space: nowrap;
+    padding-right: 4px;
+  }}
+</style>
+</head>
+<body>
+<div class="canvas">
+  <!-- Top Editorial Header -->
+  <div class="top-section">
+    <div class="page-name">ہمارا گوجرانوالہ</div>
+    <div class="gold-divider"></div>
+    <div class="headline">گوجرانوالہ کا فخر</div>
+    <div class="athlete-name">محمد انعام بٹ</div>
+  </div>
+
+  <!-- Middle Photo Strip -->
+  <div class="photo-strip-wrap">
+    <img class="photo-strip" src="file:///{photo_path}" alt="Muhammad Inam Butt Training Strip">
+  </div>
+
+  <!-- Bottom Achievement Panel -->
+  <div class="bottom-section">
+    <div class="achievement-panel">
+      <div class="achievement-line">کامن ویلتھ گیمز میں سونے کے تمغے</div>
+      <div class="achievement-line">ورلڈ بیچ ریسلنگ میں سونے کا تمغہ</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>"""
+    return render_poster(html, output_png, width=1080, height=1080)
 
 
 # ==============================================================================

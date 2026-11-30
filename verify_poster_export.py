@@ -27,6 +27,18 @@ REQUIRED_FONTS = {
         "filename": "AlQalamTajNastaleeq-Regular.ttf",
         "css_name": "AlQalamTajNastaleeq"
     },
+    "noto_bold": {
+        "role": "Editorial headline and athlete name",
+        "family": "Noto Nastaliq Urdu Bold (700)",
+        "filename": "NotoNastaliqUrdu-Bold.ttf",
+        "css_name": "NotoNastaliqBold"
+    },
+    "jameel_regular": {
+        "role": "Editorial description and achievement lines",
+        "family": "Jameel Noori Nastaleeq Regular",
+        "filename": "JameelNooriNastaleeq-Regular.ttf",
+        "css_name": "JameelNooriNastaleeq"
+    },
     "numbers": {
         "role": "Numerical statistics, AQI numbers, speeds",
         "family": "Barlow Condensed",

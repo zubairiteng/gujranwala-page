@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl" style="margin:0;padding:0;width:1080px;height:1080px;overflow:hidden;">
+<head>
+<meta charset="utf-8">
+<style>
+  
+  @font-face {
+    font-family: 'ULSajidHeading';
+    src: url('file:///C:/Users/DELL/.gemini/antigravity/worktrees/delightful-goodall/gujranwala_facebook_page_automation/assets/fonts/UL-Sajid-Heading-Regular.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'AlQalamTajNastaleeq';
+    src: url('file:///C:/Users/DELL/.gemini/antigravity/worktrees/delightful-goodall/gujranwala_facebook_page_automation/assets/fonts/AlQalamTajNastaleeq-Regular.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'NotoNastaliqBold';
+    src: url('file:///C:/Users/DELL/.gemini/antigravity/worktrees/delightful-goodall/gujranwala_facebook_page_automation/assets/fonts/NotoNastaliqUrdu-Bold.ttf') format('truetype');
+    font-weight: 700;
+  }
+  @font-face {
+    font-family: 'JameelNooriNastaleeq';
+    src: url('file:///C:/Users/DELL/.gemini/antigravity/worktrees/delightful-goodall/gujranwala_facebook_page_automation/assets/fonts/JameelNooriNastaleeq-Regular.ttf') format('truetype');
+    font-weight: normal;
+  }
+  @font-face {
+    font-family: 'Inter';
+    src: url('file:///C:/Users/DELL/.gemini/antigravity/worktrees/delightful-goodall/gujranwala_facebook_page_automation/assets/fonts/Inter-Variable.ttf') format('truetype');
+    font-weight: 700;
+  }
+  @font-face {
+    font-family: 'BarlowCondensed';
+    src: url('file:///C:/Users/DELL/.gemini/antigravity/worktrees/delightful-goodall/gujranwala_facebook_page_automation/assets/fonts/BarlowCondensed-ExtraBold.ttf') format('truetype');
+    font-weight: 800;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1080px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+    background: #08101E;
+    color: #FAF6EE;
+  }
+
+  .canvas {
+    width: 1080px;
+    height: 1080px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* Top Section: Deep Navy Background */
+  .top-section {
+    width: 1080px;
+    padding: 22px 32px 10px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .page-name {
+    font-family: 'NotoNastaliqBold', serif;
+    font-size: 30px;
+    color: #FAF6EE;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  .gold-divider {
+    width: 1016px;
+    height: 1.5px;
+    background: #C5A059;
+    margin: 8px auto 18px auto;
+  }
+
+  .headline {
+    font-family: 'NotoNastaliqBold', serif;
+    font-size: 82px;
+    color: #FAF6EE;
+    line-height: 1.35;
+    text-align: center;
+    text-shadow: 0 4px 16px rgba(0,0,0,0.6);
+  }
+
+  .athlete-name {
+    font-family: 'NotoNastaliqBold', serif;
+    font-size: 98px;
+    color: #FAF6EE;
+    line-height: 1.35;
+    text-align: center;
+    text-shadow: 0 4px 18px rgba(0,0,0,0.7);
+    margin-top: -6px;
+    margin-bottom: 6px;
+  }
+
+  /* Middle Photo Strip: Short, Focused Athletic Photo (Height ~132px) */
+  .photo-strip-wrap {
+    width: 1080px;
+    height: 132px;
+    overflow: hidden;
+    position: relative;
+    border-top: 1.5px solid #C5A059;
+    border-bottom: 1.5px solid #C5A059;
+    flex-shrink: 0;
+  }
+
+  .photo-strip {
+    width: 1080px;
+    height: 132px;
+    object-fit: cover;
+    object-position: center 25%;
+    filter: brightness(0.85) contrast(1.15);
+  }
+
+  /* Bottom Achievement Section: 28px margin at sides, height follows content */
+  .bottom-section {
+    width: 1080px;
+    padding: 16px 28px 24px 28px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-grow: 1;
+  }
+
+  .achievement-panel {
+    width: 1024px;
+    background: #FAF6EE;
+    border-radius: 14px;
+    padding: 18px 30px 22px 30px;
+    box-shadow: 0 10px 32px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .achievement-line {
+    font-family: 'JameelNooriNastaleeq', serif;
+    font-size: 102px;
+    color: #08101E;
+    line-height: 1.5;
+    text-align: right;
+    direction: rtl;
+    white-space: nowrap;
+    padding-right: 4px;
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <!-- Top Editorial Header -->
+  <div class="top-section">
+    <div class="page-name">ہمارا گوجرانوالہ</div>
+    <div class="gold-divider"></div>
+    <div class="headline">گوجرانوالہ کا فخر</div>
+    <div class="athlete-name">محمد انعام بٹ</div>
+  </div>
+
+  <!-- Middle Photo Strip -->
+  <div class="photo-strip-wrap">
+    <img class="photo-strip" src="file:///C:/Users/DELL/.gemini/antigravity/worktrees/delightful-goodall/gujranwala_facebook_page_automation/assets/photos/inam_butt_strip.jpg" alt="Muhammad Inam Butt Training Strip">
+  </div>
+
+  <!-- Bottom Achievement Panel -->
+  <div class="bottom-section">
+    <div class="achievement-panel">
+      <div class="achievement-line">کامن ویلتھ گیمز میں سونے کے تمغے</div>
+      <div class="achievement-line">ورلڈ بیچ ریسلنگ میں سونے کا تمغہ</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
