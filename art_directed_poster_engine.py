@@ -791,6 +791,170 @@ def render_inam_butt_editorial(output_png="renders_art/inam_butt_editorial_1080.
 
 
 # ==============================================================================
+# DHQ TEACHING HOSPITAL — SQUARE 1080x1080 URDU CIVIC HEALTHCARE EDITORIAL
+# Fonts: Noto Nastaliq Urdu Bold (Headline/Facility) & Jameel Noori Nastaleeq (Description)
+# ==============================================================================
+def render_dhq_clinic_editorial(output_png="renders_art/daily_poster_dhq_clinic_1080.png"):
+    photo_path = os.path.abspath("assets/photos/hospital_strip.jpg").replace("\\", "/")
+
+    html = f"""<!DOCTYPE html>
+<html lang="ur" dir="rtl" style="margin:0;padding:0;width:1080px;height:1080px;overflow:hidden;">
+<head>
+<meta charset="utf-8">
+<style>
+  {FONTS_CSS}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  html, body {{
+    width: 1080px;
+    height: 1080px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+    background: #08101E;
+    color: #FAF6EE;
+  }}
+
+  .canvas {{
+    width: 1080px;
+    height: 1080px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }}
+
+  /* Top Section: Deep Navy Background */
+  .top-section {{
+    width: 1080px;
+    padding: 24px 32px 10px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+  }}
+
+  .page-name {{
+    font-family: 'NotoNastaliqBold', serif;
+    font-size: 30px;
+    color: #FAF6EE;
+    line-height: 1.4;
+    text-align: center;
+  }}
+
+  .gold-divider {{
+    width: 1016px;
+    height: 1.5px;
+    background: #C5A059;
+    margin: 8px auto 16px auto;
+  }}
+
+  .headline {{
+    font-family: 'NotoNastaliqBold', serif;
+    font-size: 78px;
+    color: #FAF6EE;
+    line-height: 1.35;
+    text-align: center;
+    text-shadow: 0 4px 16px rgba(0,0,0,0.6);
+    white-space: nowrap;
+  }}
+
+  .facility-name {{
+    font-family: 'NotoNastaliqBold', serif;
+    font-size: 84px;
+    color: #FAF6EE;
+    line-height: 1.35;
+    text-align: center;
+    text-shadow: 0 4px 18px rgba(0,0,0,0.7);
+    margin-top: -4px;
+    margin-bottom: 8px;
+    white-space: nowrap;
+  }}
+
+  /* Middle Photo Strip: Clinical Care Hospital Photo */
+  .photo-strip-wrap {{
+    width: 1080px;
+    height: 135px;
+    overflow: hidden;
+    position: relative;
+    border-top: 1.5px solid #C5A059;
+    border-bottom: 1.5px solid #C5A059;
+    flex-shrink: 0;
+  }}
+
+  .photo-strip {{
+    width: 1080px;
+    height: 135px;
+    object-fit: cover;
+    object-position: center 35%;
+    filter: brightness(0.85) contrast(1.15);
+  }}
+
+  /* Bottom Description Section */
+  .bottom-section {{
+    width: 1080px;
+    padding: 16px 28px 24px 28px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-grow: 1;
+  }}
+
+  .description-panel {{
+    width: 1024px;
+    background: #FAF6EE;
+    border-radius: 14px;
+    padding: 18px 28px 22px 28px;
+    box-shadow: 0 10px 32px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }}
+
+  .desc-line {{
+    font-family: 'JameelNooriNastaleeq', serif;
+    font-size: 86px;
+    color: #08101E;
+    line-height: 1.55;
+    text-align: right;
+    direction: rtl;
+    white-space: nowrap;
+    padding-right: 4px;
+  }}
+</style>
+</head>
+<body>
+<div class="canvas">
+  <!-- Top Editorial Header -->
+  <div class="top-section">
+    <div class="page-name">ہمارا گوجرانوالہ</div>
+    <div class="gold-divider"></div>
+    <div class="headline">شہریوں کے لیے مفت کلینک</div>
+    <div class="facility-name">ڈی ایچ کیو ہسپتال گوجرانوالہ</div>
+  </div>
+
+  <!-- Middle Photo Strip -->
+  <div class="photo-strip-wrap">
+    <img class="photo-strip" src="file:///{photo_path}" alt="DHQ Hospital Healthcare Strip">
+  </div>
+
+  <!-- Bottom Description Panel -->
+  <div class="bottom-section">
+    <div class="description-panel">
+      <div class="desc-line">اسموگ اور سینے کے امراض کا بلا معاوضہ علاج</div>
+      <div class="desc-line">مفت معائنہ و ادویات روزانہ صبح 8 تا دوپہر 2 بجے</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>"""
+    return render_poster(html, output_png, width=1080, height=1080)
+
+
+# ==============================================================================
 # POST 3: LOCAL ACHIEVEMENT — FULL-BLEED PORTRAIT WITH OFFSET HEADLINE
 # ==============================================================================
 def render_art_post_3_achievement(output_png="renders_art/post_3_achievement.png"):
