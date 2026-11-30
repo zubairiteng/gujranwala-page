@@ -954,6 +954,201 @@ def render_dhq_clinic_editorial(output_png="renders_art/daily_poster_dhq_clinic_
     return render_poster(html, output_png, width=1080, height=1080)
 
 
+def render_pfa_editorial(output_png="renders_art/daily_poster_pfa_crackdown_1080.png"):
+    """
+    Topic 3: Punjab Food Authority Grand Crackdown (1080x1080 Editorial Card).
+    """
+    photo_path = os.path.abspath("assets/photos/pfa_strip.jpg").replace("\\", "/")
+
+    html = f"""<!DOCTYPE html>
+<html lang="ur" dir="rtl" style="margin:0;padding:0;width:1080px;height:1080px;overflow:hidden;">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face {{
+    font-family: 'NotoNastaliqBold';
+    src: url('file:///{FONTS_DIR}/NotoNastaliqUrdu-Bold.ttf') format('truetype');
+    font-weight: 700;
+  }}
+  @font-face {{
+    font-family: 'JameelNooriNastaleeq';
+    src: url('file:///{FONTS_DIR}/JameelNooriNastaleeq-Regular.ttf') format('truetype');
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  html, body {{
+    width: 1080px; height: 1080px; margin: 0; padding: 0;
+    overflow: hidden; background: #08101E; color: #FAF6EE;
+  }}
+  .canvas {{
+    width: 1080px; height: 1080px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }}
+  .top-section {{
+    width: 1080px; padding: 20px 32px 10px 32px;
+    display: flex; flex-direction: column; align-items: center; flex-shrink: 0;
+  }}
+  .page-name {{
+    font-family: 'NotoNastaliqBold', serif; font-size: 30px; color: #FAF6EE;
+    line-height: 1.4; text-align: center;
+  }}
+  .gold-divider {{
+    width: 1016px; height: 1.5px; background: #C5A059;
+    margin: 8px auto 42px auto;
+  }}
+  .headline {{
+    font-family: 'NotoNastaliqBold', serif; font-size: 68px; color: #FAF6EE;
+    line-height: 1.35; text-align: center; text-shadow: 0 4px 16px rgba(0,0,0,0.6);
+    white-space: nowrap; margin-bottom: 8px;
+  }}
+  .authority-name {{
+    font-family: 'NotoNastaliqBold', serif; font-size: 78px; color: #FAF6EE;
+    line-height: 1.35; text-align: center; text-shadow: 0 4px 18px rgba(0,0,0,0.7);
+    margin-bottom: 12px; white-space: nowrap;
+  }}
+  .photo-strip-wrap {{
+    width: 1080px; height: 135px; overflow: hidden; position: relative;
+    border-top: 1.5px solid #C5A059; border-bottom: 1.5px solid #C5A059; flex-shrink: 0;
+  }}
+  .photo-strip {{
+    width: 1080px; height: 135px; object-fit: cover; object-position: center 30%;
+    filter: brightness(0.85) contrast(1.15);
+  }}
+  .bottom-section {{
+    width: 1080px; padding: 16px 28px 24px 28px;
+    display: flex; justify-content: center; align-items: center; flex-grow: 1;
+  }}
+  .description-panel {{
+    width: 1024px; background: #FAF6EE; border-radius: 14px;
+    padding: 18px 28px 22px 28px; box-shadow: 0 10px 32px rgba(0,0,0,0.5);
+    display: flex; flex-direction: column; justify-content: center;
+  }}
+  .desc-line {{
+    font-family: 'JameelNooriNastaleeq', serif; font-size: 76px; color: #08101E;
+    line-height: 1.55; text-align: right; direction: rtl; white-space: nowrap; padding-right: 4px;
+  }}
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="top-section">
+    <div class="page-name">ہمارا گوجرانوالہ</div>
+    <div class="gold-divider"></div>
+    <div class="headline">ملاوٹ مافیا پر گرینڈ چھاپے</div>
+    <div class="authority-name">پنجاب فوڈ اتھارٹی</div>
+  </div>
+  <div class="photo-strip-wrap">
+    <img class="photo-strip" src="file:///{photo_path}" alt="PFA Grand Operation Strip">
+  </div>
+  <div class="bottom-section">
+    <div class="description-panel">
+      <div class="desc-line">جی ٹی روڈ پر جعلی گھی اور مصالحہ فیکٹریاں سیل</div>
+      <div class="desc-line">5 ہزار کلو مضرِ صحت سامان تلف، مالکان پر مقدمات درج</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>"""
+    return render_poster(html, output_png, width=1080, height=1080)
+
+
+def render_gepco_editorial(output_png="renders_art/daily_poster_gepco_relief_1080.png"):
+    """
+    Topic 4: GEPCO 132kV Transmission Feeder Upgrade (1080x1080 Editorial Card).
+    """
+    photo_path = os.path.abspath("assets/photos/gepco_strip.jpg").replace("\\", "/")
+
+    html = f"""<!DOCTYPE html>
+<html lang="ur" dir="rtl" style="margin:0;padding:0;width:1080px;height:1080px;overflow:hidden;">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face {{
+    font-family: 'NotoNastaliqBold';
+    src: url('file:///{FONTS_DIR}/NotoNastaliqUrdu-Bold.ttf') format('truetype');
+    font-weight: 700;
+  }}
+  @font-face {{
+    font-family: 'JameelNooriNastaleeq';
+    src: url('file:///{FONTS_DIR}/JameelNooriNastaleeq-Regular.ttf') format('truetype');
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  html, body {{
+    width: 1080px; height: 1080px; margin: 0; padding: 0;
+    overflow: hidden; background: #08101E; color: #FAF6EE;
+  }}
+  .canvas {{
+    width: 1080px; height: 1080px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }}
+  .top-section {{
+    width: 1080px; padding: 16px 32px 36px 32px;
+    display: flex; flex-direction: column; align-items: center; flex-shrink: 0;
+  }}
+  .page-name {{
+    font-family: 'NotoNastaliqBold', serif; font-size: 28px; color: #FAF6EE;
+    line-height: 1.4; text-align: center;
+  }}
+  .gold-divider {{
+    width: 1016px; height: 1.5px; background: #C5A059;
+    margin: 20px auto 46px auto;
+  }}
+  .headline {{
+    font-family: 'NotoNastaliqBold', serif; font-size: 62px; color: #FAF6EE;
+    line-height: 1.35; text-align: center; text-shadow: 0 4px 16px rgba(0,0,0,0.6);
+    white-space: nowrap; margin-bottom: 6px;
+  }}
+  .authority-name {{
+    font-family: 'NotoNastaliqBold', serif; font-size: 70px; color: #FAF6EE;
+    line-height: 1.35; text-align: center; text-shadow: 0 4px 18px rgba(0,0,0,0.7);
+    margin-bottom: 16px; white-space: nowrap;
+  }}
+  .photo-strip-wrap {{
+    width: 1080px; height: 135px; overflow: hidden; position: relative;
+    border-top: 1.5px solid #C5A059; border-bottom: 1.5px solid #C5A059; flex-shrink: 0;
+  }}
+  .photo-strip {{
+    width: 1080px; height: 135px; object-fit: cover; object-position: center center;
+    filter: brightness(0.9) contrast(1.15);
+  }}
+  .bottom-section {{
+    width: 1080px; padding: 12px 28px 20px 28px;
+    display: flex; justify-content: center; align-items: center; flex-grow: 1;
+  }}
+  .description-panel {{
+    width: 1024px; background: #FAF6EE; border-radius: 14px;
+    padding: 16px 28px 20px 28px; box-shadow: 0 10px 32px rgba(0,0,0,0.5);
+    display: flex; flex-direction: column; justify-content: center;
+  }}
+  .desc-line {{
+    font-family: 'JameelNooriNastaleeq', serif; font-size: 67px; color: #08101E;
+    line-height: 1.55; text-align: right; direction: rtl; white-space: nowrap; padding-right: 4px;
+  }}
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="top-section">
+    <div class="page-name">ہمارا گوجرانوالہ</div>
+    <div class="gold-divider"></div>
+    <div class="headline">بجلی انفراسٹرکچر ریلیف</div>
+    <div class="authority-name">گیپکو ہیڈکوارٹرز گوجرانوالہ</div>
+  </div>
+  <div class="photo-strip-wrap">
+    <img class="photo-strip" src="file:///{photo_path}" alt="GEPCO Power Grid Strip">
+  </div>
+  <div class="bottom-section">
+    <div class="description-panel">
+      <div class="desc-line">نندی پور اور اروپ گرڈ سے جڑے فیڈرز کی اپ گریڈیشن مکمل</div>
+      <div class="desc-line">85 ہزار صارفین کو موسم سرما میں ٹرپنگ اور لو وولٹیج سے نجات</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>"""
+    return render_poster(html, output_png, width=1080, height=1080)
+
+
+
 # ==============================================================================
 # POST 3: LOCAL ACHIEVEMENT — FULL-BLEED PORTRAIT WITH OFFSET HEADLINE
 # ==============================================================================
