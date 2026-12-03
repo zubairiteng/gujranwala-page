@@ -145,31 +145,56 @@ def generate_templated_news_card(
 <meta charset="utf-8">
 <style>
   @font-face {{
+    font-family: 'NotoNastaliqBold';
+    src: url('file:///{FONTS_DIR}/NotoNastaliqUrdu-Bold.ttf') format('truetype');
+    font-weight: 700;
+  }}
+  @font-face {{
     font-family: 'JameelNooriNastaleeq';
     src: url('file:///{FONTS_DIR}/JameelNooriNastaleeq-Regular.ttf') format('truetype');
-  }}
-  @font-face {{
-    font-family: 'NotoSansArabic';
-    src: url('file:///{FONTS_DIR}/NotoSansArabic-Variable.ttf') format('truetype');
-    font-weight: 700;
-  }}
-  @font-face {{
-    font-family: 'Inter';
-    src: url('file:///{FONTS_DIR}/Inter-Variable.ttf') format('truetype');
-    font-weight: 700;
   }}
 
   * {{ box-sizing: border-box; margin: 0; padding: 0; }}
 
-  body {{
+  html, body {{
     width: 1080px;
     height: 1080px;
-    background: #0B1C2D;
+    background: #08101E;
     color: #FFFFFF;
-    font-family: 'NotoSansArabic', sans-serif;
+    font-family: 'JameelNooriNastaleeq', serif;
     position: relative;
     overflow: hidden;
-    padding: 44px 50px;
+  }}
+
+  .bg-photo {{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1080px;
+    height: 700px;
+    object-fit: cover;
+    object-position: center 30%;
+    z-index: 1;
+  }}
+  .bg-scrim {{
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(6, 12, 24, 0.25) 0%,
+      rgba(6, 12, 24, 0.58) 38%,
+      rgba(8, 16, 30, 0.95) 62%,
+      rgba(8, 16, 30, 0.99) 100%
+    );
+    z-index: 2;
+  }}
+
+  .content {{
+    position: relative;
+    z-index: 3;
+    width: 1080px;
+    height: 1080px;
+    padding: 18px 22px 18px 22px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -180,121 +205,85 @@ def generate_templated_news_card(
     display: flex;
     justify-content: space-between;
     align-items: center;
-    direction: ltr;
-    height: 52px;
-  }}
-  .logo-group {{
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }}
-  .brand-badge {{
-    background: #FFE044;
-    color: #0B1C2D;
-    font-family: 'Inter', sans-serif;
-    font-size: 24px;
-    font-weight: 800;
-    padding: 4px 12px;
-    border-radius: 6px;
+    width: 100%;
   }}
   .brand-text-ur {{
-    font-family: 'JameelNooriNastaleeq', serif;
-    font-size: 40px;
+    background: rgba(8, 16, 30, 0.88);
+    border: 2px solid #FFE600;
     color: #FFFFFF;
-    direction: rtl;
-    line-height: 1;
+    font-family: 'NotoNastaliqBold', serif;
+    font-size: 28px;
+    line-height: 1.5;
+    padding: 4px 22px 8px 22px;
+    border-radius: 999px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.45);
   }}
   .alert-pill {{
     background: #D90429;
     color: #FFFFFF;
-    font-family: 'NotoSansArabic', sans-serif;
+    font-family: 'NotoNastaliqBold', serif;
     font-size: 28px;
-    font-weight: 700;
-    padding: 6px 24px;
-    border-radius: 30px;
-    direction: rtl;
-    box-shadow: 0 4px 12px rgba(217, 4, 41, 0.4);
+    line-height: 1.5;
+    padding: 4px 24px 8px 24px;
+    border-radius: 10px;
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.5);
   }}
 
-  /* Big Shocking Headline Box (280px) */
+  .photo-window {{
+    height: 120px;
+  }}
+
+  /* Big Shocking Headline Box */
   .headline-card {{
-    background: linear-gradient(180deg, #700D22 0%, #4D0917 100%);
-    border: 3px solid #FFE044;
-    border-radius: 18px;
-    padding: 30px 30px 15px;
+    background: linear-gradient(135deg, #B8001F 0%, #7A0014 100%);
+    border: 3px solid #FFFFFF;
+    border-radius: 16px;
+    padding: 36px 24px 18px 24px;
     text-align: center;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
   }}
   .hl-row1 {{
-    font-family: 'JameelNooriNastaleeq', serif;
-    font-size: 68px;
-    color: #FFE044;
-    line-height: 1.45;
+    font-family: 'NotoNastaliqBold', serif;
+    font-size: 66px;
+    color: #FFE600;
+    line-height: 1.4;
     text-align: center;
+    text-shadow: 0 4px 12px rgba(0,0,0,0.75);
   }}
   .hl-row2 {{
-    font-family: 'JameelNooriNastaleeq', serif;
-    font-size: 56px;
+    font-family: 'NotoNastaliqBold', serif;
+    font-size: 50px;
     color: #FFFFFF;
     line-height: 1.45;
+    margin-top: 26px;
     text-align: center;
-  }}
-
-  /* Compact Photo Strip (220px) */
-  .photo-strip {{
-    width: 980px;
-    height: 220px;
-    border-radius: 14px;
-    overflow: hidden;
-    position: relative;
-    border: 2px solid rgba(255, 255, 255, 0.15);
-  }}
-  .photo-strip img {{
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 35%;
-  }}
-  .photo-tag {{
-    position: absolute;
-    bottom: 12px;
-    right: 14px;
-    background: rgba(11, 28, 45, 0.88);
-    color: #FFE044;
-    font-size: 24px;
-    font-weight: 700;
-    padding: 4px 16px;
-    border-radius: 6px;
-    direction: rtl;
+    text-shadow: 0 3px 10px rgba(0,0,0,0.65);
   }}
 
   /* High Readability 3-Bullet Points Box */
   .points-card {{
-    background: #F7F7F2;
-    border-radius: 16px;
-    padding: 20px 28px;
+    background: #FAF8F2;
+    border-radius: 14px;
+    padding: 14px 22px;
     display: flex;
     flex-direction: column;
     justify-content: space-around;
-    min-height: 280px;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    gap: 8px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45);
   }}
   .point-item {{
     display: flex;
-    align-items: flex-start;
-    gap: 16px;
+    align-items: center;
+    gap: 14px;
     direction: rtl;
     text-align: right;
   }}
   .bullet-badge {{
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
     border-radius: 50%;
-    background: #D90429;
+    background: #B8001F;
     color: #FFFFFF;
     display: flex;
     align-items: center;
@@ -302,73 +291,70 @@ def generate_templated_news_card(
     font-size: 18px;
     font-weight: 900;
     flex-shrink: 0;
-    margin-top: 4px;
   }}
   .point-content {{
-    font-family: 'NotoSansArabic', sans-serif;
-    font-size: 32px;
-    font-weight: 700;
-    color: #111E2E;
-    line-height: 1.35;
+    font-family: 'JameelNooriNastaleeq', serif;
+    font-size: 46px;
+    color: #08101E;
+    line-height: 1.3;
     word-break: break-word;
     overflow-wrap: break-word;
   }}
 
-  /* Footer Authority Bar */
+  /* Bottom Yellow Alert Bar */
   .footer-row {{
+    background: #FFE600;
+    color: #08101E;
+    border-radius: 10px;
+    border: 2px solid #FFFFFF;
+    padding: 6px 20px 10px 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    direction: ltr;
-    padding: 6px 12px;
-    border-top: 1px solid rgba(255, 255, 255, 0.18);
-  }}
-  .footer-source {{
-    font-family: 'Inter', sans-serif;
-    font-size: 22px;
-    color: #9BB0C1;
-    font-weight: 600;
+    direction: rtl;
   }}
   .footer-brand {{
+    font-family: 'NotoNastaliqBold', serif;
+    font-size: 26px;
+    color: #08101E;
+    line-height: 1.4;
+  }}
+  .footer-source {{
     font-family: 'JameelNooriNastaleeq', serif;
-    font-size: 36px;
-    color: #FFE044;
-    direction: rtl;
-    line-height: 1;
+    font-size: 34px;
+    color: #7A0014;
+    line-height: 1.2;
   }}
 </style>
 </head>
 <body>
-  <!-- Top Bar -->
-  <div class="top-bar">
-    <div class="logo-group">
-      <div class="brand-badge">HG</div>
+  <img class="bg-photo" src="{photo_b64}" alt="Background">
+  <div class="bg-scrim"></div>
+  <div class="content">
+    <!-- Top Bar -->
+    <div class="top-bar">
       <div class="brand-text-ur">ہمارا گوجرانوالہ</div>
+      <div class="alert-pill">{badge_text}</div>
     </div>
-    <div class="alert-pill">🚨 {badge_text}</div>
-  </div>
 
-  <!-- Big Shocking Headline Box -->
-  <div class="headline-card">
-    <div class="hl-row1">{line1}</div>
-    {f'<div class="hl-row2">{line2}</div>' if line2 else ''}
-  </div>
+    <div class="photo-window"></div>
 
-  <!-- Compact Photo Strip -->
-  <div class="photo-strip">
-    <img src="{photo_b64}" alt="Action Visual">
-    <div class="photo-tag">📸 اہم ترین تفصیلات</div>
-  </div>
+    <!-- Big Shocking Headline Box -->
+    <div class="headline-card">
+      <div class="hl-row1">{line1}</div>
+      {f'<div class="hl-row2">{line2}</div>' if line2 else ''}
+    </div>
 
-  <!-- High-Readability 3 Key Bullet Points -->
-  <div class="points-card">
-    {points_html}
-  </div>
+    <!-- High-Readability 3 Key Bullet Points -->
+    <div class="points-card">
+      {points_html}
+    </div>
 
-  <!-- Footer Row -->
-  <div class="footer-row">
-    <div class="footer-source">{source_str} • {date_str}</div>
-    <div class="footer-brand">سچی خبریں • ہماری آواز</div>
+    <!-- Footer Row -->
+    <div class="footer-row">
+      <div class="footer-brand">ہمارا گوجرانوالہ • سچی خبر</div>
+      <div class="footer-source">{date_str}</div>
+    </div>
   </div>
 </body>
 </html>"""
